@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Коробки из кубиков — Pelegrina Math</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#eef2f9; --panel:#ffffff; --ink:#1b2333; --muted:#61708a;
+    --line:#d3dce9; --accent:#3d6ee0; --accent-soft:#e7eefc;
+    --good:#1f9d6b; --good-soft:#e3f5ec; --bad:#d94f5c; --bad-soft:#fbe6e8;
+    --warn:#b7791f; --warn-soft:#fdf3e1;
+    --shadow:0 1px 2px rgba(27,35,51,.06),0 8px 24px rgba(27,35,51,.07);
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f141d; --panel:#161d29; --ink:#e2e9f5; --muted:#93a1ba;
+      --line:#28313f; --accent:#6a94f5; --accent-soft:#1b2740;
+      --good:#48c690; --good-soft:#16281f; --bad:#f0707c; --bad-soft:#301a1d;
+      --warn:#e3b05a; --warn-soft:#2f2615;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .topbar{background:var(--panel);border-bottom:1px solid var(--line)}
+  .topbar .row{max-width:880px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .topbar .logo{font-family:var(--serif);font-weight:700;font-size:16px}
+  .topbar .right{font-size:13px;color:var(--muted);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topbar a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:880px;margin:0 auto;padding:22px 16px 48px}
+  h1{font-family:var(--serif);font-size:clamp(22px,3.6vw,30px);margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+
+  .levels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .lvl{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    border-radius:11px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+  .lvl[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .lvl:disabled{opacity:.45;cursor:not-allowed}
+  .lvl .st{font-size:12px;color:var(--muted);font-weight:500}
+  .lvl.done .st{color:var(--good)}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+  .card + .card{margin-top:14px}
+  .task-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .task-head h2{font-size:17px;margin:0}
+  .counter{font-size:13px;color:var(--muted)}
+  .lead{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+
+    .msg{margin-top:12px;padding:10px 14px;border-radius:11px;font-size:15px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:var(--good-soft);color:var(--good)}
+  .msg.bad{background:var(--bad-soft);color:var(--bad)}
+  .msg.warn{background:var(--warn-soft);color:var(--warn)}
+  .msg.info{background:var(--accent-soft);color:var(--ink)}
+  .msg b{color:inherit}
+
+  .small-note{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+
+  .final{text-align:center;padding:26px 18px}
+  .final .big{font-size:46px;line-height:1.1}
+  .code{display:inline-block;font:700 30px var(--serif);letter-spacing:6px;padding:10px 22px;border:2px dashed var(--accent);border-radius:14px;margin:12px 0;color:var(--accent)}
+  .rules{margin-top:14px;font-size:14px;color:var(--muted)}
+  .rules b{color:var(--ink)}
+  button.b{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:9px;padding:8px 14px;cursor:pointer;background:var(--accent);color:#fff}
+  button.b.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+  button.b.good{background:var(--good)}
+  button.b:disabled{opacity:.4;cursor:not-allowed}
+
+  details.th{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:14px}
+  details.th > summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:16px;list-style:none}
+  details.th > summary::before{content:"▸ ";color:var(--accent)}
+  details.th[open] > summary::before{content:"▾ "}
+  .th-body{padding:0 18px 18px}
+  .demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+  @media (max-width:640px){.demo-grid{grid-template-columns:1fr}}
+  .step-text{font-size:15.5px;min-height:96px}
+  .step-text .big{font-size:20px;font-weight:700;font-family:var(--serif);margin-top:6px}
+  .step-nav{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .step-nav .cnt{font-size:13px;color:var(--muted)}
+
+  svg.boxpic{width:100%;height:auto;display:block;max-width:420px;margin:0 auto;user-select:none}
+  .ed{stroke:#2b3445;stroke-width:2.2;stroke-linejoin:round;fill:none}
+  .gr{stroke:rgba(43,52,69,.45);stroke-width:1}
+  .hid{stroke:#7c8799;stroke-width:1.8;stroke-dasharray:6 5;fill:none}
+  .dim{font:700 17px var(--sans);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+  .ftx{font:700 15px var(--sans);fill:#1b2333;text-anchor:middle;dominant-baseline:central}
+  .ans-row{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-items:center;margin-top:12px;font-size:16px}
+  .fld{display:flex;gap:6px;align-items:center}
+  .num{width:80px;font:inherit;font-size:18px;text-align:center;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink)}
+  .num.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .num.right{border-color:var(--good);background:var(--good-soft)}
+  .tag{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:3px}
+  .tools-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+  .pics{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+  .pics > div{flex:1 1 240px;min-width:0}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="row">
+      <span class="logo">Pelegrina Math</span>
+      <span class="right">
+        <span>Ученик: <b id="student-name">…</b></span>
+        <a href="index.html">← К заданиям</a>
+        <a href="#" id="logout">сменить</a>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h1>Коробки из кубиков</h1>
+    <p class="sub">Сначала посмотри теорию, нажимая «Дальше». Потом проходи уровни.</p>
+
+    <details class="th" open id="th1">
+      <summary>Теория: коробка, грани, объём, площадь поверхности</summary>
+      <div class="th-body"><div class="demo-grid"><div id="d1pic"></div><div><div class="step-text" id="d1txt"></div>
+        <div class="step-nav"><button class="b ghost" id="d1prev">← Назад</button><button class="b" id="d1next">Дальше →</button><span class="cnt" id="d1cnt"></span></div></div></div></div>
+    </details>
+
+    <div class="levels" id="levels"></div>
+    <div id="stage"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/stats.js"></script>
+  <script>
+  (function(){
+    var student = (typeof requireStudent==="function") ? requireStudent() : { id:null, name:"гость" };
+    document.getElementById("student-name").textContent = student.name + (student.admin ? " (админ)" : "");
+    document.getElementById("logout").addEventListener("click", function(e){
+      e.preventDefault(); localStorage.removeItem("student"); location.reload();
+    });
+
+    var CODE_WORD = "КУБИК";
+    var SKEY = "box_progress_" + (student.id || (student.name||"anon").toLowerCase());
+    function loadP(){ try{ return JSON.parse(localStorage.getItem(SKEY)||"{}"); }catch(e){ return {}; } }
+    function saveP(){ try{ localStorage.setItem(SKEY, JSON.stringify(P)); }catch(e){} }
+    var P = loadP(); P.done = P.done || {}; P.idx = P.idx || {};
+
+    function sendLevel(level, title, summary){
+      if (student && student.admin) return;
+      var row = {
+        student: student.name, student_id: student.id || "",
+        assignment_id: "trainer_box", assignment_title: "Тренажёр «Коробки из кубиков»",
+        problem_id: "box_level" + level, task_number: level,
+        answer: title + ": " + summary, correct: true, attempt: 1,
+        on_time: true, deadline: "", time: new Date().toISOString()
+      };
+      try{ var b=JSON.parse(localStorage.getItem("attempts_backup")||"[]"); b.push(row); localStorage.setItem("attempts_backup", JSON.stringify(b)); }catch(e){}
+      if (!window.CONFIG || !CONFIG.endpoint) return;
+      var payload = JSON.stringify(row);
+      try{
+        if (navigator.sendBeacon) navigator.sendBeacon(CONFIG.endpoint, new Blob([payload],{type:"text/plain;charset=utf-8"}));
+        else fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:payload});
+      }catch(e){}
+    }
+
+    function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+    function setMsg(box, kind, html){ box.className = "msg show " + kind; box.innerHTML = html; }
+
+    // ----- цвета граней: пары одинаковых граней одним цветом -----
+    var COL = { front:"#f6b45a", top:"#78bef0", right:"#82cd96", plain:["#e4eaf5","#f1f5fb","#cdd7e8"], off:"#eef1f6", layer:"#f39a3d" };
+    function pts(a){ return a.map(function(p){ return p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" "); }
+
+    // Коробка a (длина, вправо) × b (вглубь) × c (высота).
+    // o.mode: "plain" | "pairs" | "hi" ; o.hi: "front" | "top" | "right"
+    // o.grid: клеточки на гранях ; o.hidden: невидимые рёбра пунктиром ; o.labels: размеры ; o.layer: нижний слой
+    function boxSVG(a, b, c, o){
+      o = o || {};
+      var s = o.s || 40, k = s*0.55, pad = 30;
+      var W = a*s + b*k + pad*2, H = c*s + b*k + pad*2;
+      var ox = pad, oy = pad + b*k + c*s;
+      function P(x,y,z){ return [ox + x*s + z*k, oy - y*s - z*k]; }
+      var faces = {
+        front:[P(0,0,0),P(a,0,0),P(a,c,0),P(0,c,0)],
+        top:[P(0,c,0),P(a,c,0),P(a,c,b),P(0,c,b)],
+        right:[P(a,0,0),P(a,0,b),P(a,c,b),P(a,c,0)]
+      };
+      var g = [];
+      ["front","top","right"].forEach(function(f, i){
+        var fill;
+        if (o.mode === "pairs") fill = COL[f];
+        else if (o.mode === "hi") fill = (o.hi === f) ? COL[f] : COL.off;
+        else fill = COL.plain[i];
+        g.push('<polygon points="'+pts(faces[f])+'" fill="'+fill+'"/>');
+      });
+      if (o.layer){
+        g.push('<polygon points="'+pts([P(0,0,0),P(a,0,0),P(a,1,0),P(0,1,0)])+'" fill="'+COL.layer+'" fill-opacity=".75"/>');
+        g.push('<polygon points="'+pts([P(a,0,0),P(a,0,b),P(a,1,b),P(a,1,0)])+'" fill="'+COL.layer+'" fill-opacity=".6"/>');
+      }
+      function ln(p,q,cls){ g.push('<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" class="'+cls+'"/>'); }
+      if (o.grid){
+        var i, j, z;
+        for (i=1;i<a;i++){ ln(P(i,0,0),P(i,c,0),"gr"); ln(P(i,c,0),P(i,c,b),"gr"); }
+        for (j=1;j<c;j++){ ln(P(0,j,0),P(a,j,0),"gr"); ln(P(a,j,0),P(a,j,b),"gr"); }
+        for (z=1;z<b;z++){ ln(P(0,c,z),P(a,c,z),"gr"); ln(P(a,0,z),P(a,c,z),"gr"); }
+      }
+      if (o.layer && c > 1){ g.push('<polyline points="'+pts([P(0,1,0),P(a,1,0),P(a,1,b)])+'" fill="none" stroke="#c4601a" stroke-width="3"/>'); }
+      if (o.hidden){ ln(P(0,0,b),P(a,0,b),"hid"); ln(P(0,0,b),P(0,c,b),"hid"); ln(P(0,0,b),P(0,0,0),"hid"); }
+      ["front","top","right"].forEach(function(f){ g.push('<polygon points="'+pts(faces[f])+'" class="ed"/>'); });
+      if (o.faceText){
+        [["front",[a/2,c/2,0]],["top",[a/2,c,b/2]],["right",[a,c/2,b/2]]].forEach(function(q){
+          if (!o.faceText[q[0]]) return;
+          var p = P(q[1][0],q[1][1],q[1][2]);
+          g.push('<text class="ftx" x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" style="paint-order:stroke;stroke:#fff;stroke-width:4px">'+o.faceText[q[0]]+'</text>');
+        });
+      }
+      if (o.labels){
+        var A = P(a/2,0,0), C = P(0,c/2,0), Bp = P(a,0,b/2);
+        g.push('<text class="dim" x="'+A[0]+'" y="'+(A[1]+16)+'">'+a+'</text>');
+        g.push('<text class="dim" x="'+(C[0]-15)+'" y="'+C[1]+'">'+c+'</text>');
+        g.push('<text class="dim" x="'+(Bp[0]+14)+'" y="'+(Bp[1]+10)+'">'+b+'</text>');
+      }
+      return '<svg class="boxpic" style="max-width:'+Math.min(420, W*1.3).toFixed(0)+'px" viewBox="0 0 '+W.toFixed(0)+' '+H.toFixed(0)+'" xmlns="http://www.w3.org/2000/svg">'+g.join("")+'</svg>';
+    }
+
+    // Развёртка: крестом. o.areas: подписать площади ; o.names: подписать названия
+    function netSVG(a, b, c, o){
+      o = o || {};
+      var s = o.s || 30, pad = 8;
+      var rects = [
+        {n:"верх", f:"top",   x:b,     y:0,   w:a, h:b},
+        {n:"бок",  f:"right", x:0,     y:b,   w:b, h:c},
+        {n:"перед",f:"front", x:b,     y:b,   w:a, h:c},
+        {n:"бок",  f:"right", x:b+a,   y:b,   w:b, h:c},
+        {n:"зад",  f:"front", x:2*b+a, y:b,   w:a, h:c},
+        {n:"низ",  f:"top",   x:b,     y:b+c, w:a, h:b}
+      ];
+      var W = (2*a+2*b)*s + pad*2, H = (2*b+c)*s + pad*2, g = [];
+      rects.forEach(function(r){
+        var X = pad + r.x*s, Y = pad + r.y*s, i;
+        g.push('<rect x="'+X+'" y="'+Y+'" width="'+r.w*s+'" height="'+r.h*s+'" fill="'+COL[r.f]+'"/>');
+        for (i=1;i<r.w;i++) g.push('<line class="gr" x1="'+(X+i*s)+'" y1="'+Y+'" x2="'+(X+i*s)+'" y2="'+(Y+r.h*s)+'"/>');
+        for (i=1;i<r.h;i++) g.push('<line class="gr" x1="'+X+'" y1="'+(Y+i*s)+'" x2="'+(X+r.w*s)+'" y2="'+(Y+i*s)+'"/>');
+        g.push('<rect x="'+X+'" y="'+Y+'" width="'+r.w*s+'" height="'+r.h*s+'" class="ed"/>');
+        var t = o.areas ? String(r.w*r.h) : (o.names ? r.n : "");
+        if (t) g.push('<text class="ftx" x="'+(X+r.w*s/2)+'" y="'+(Y+r.h*s/2)+'" style="paint-order:stroke;stroke:#fff;stroke-width:4px">'+t+'</text>');
+      });
+      return '<svg class="boxpic" style="max-width:'+Math.min(480, W*1.5).toFixed(0)+'px" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">'+g.join("")+'</svg>';
+    }
+
+    // ----- теория по шагам -----
+    function stepper(pfx, steps){
+      var i = 0;
+      function show(){
+        document.getElementById(pfx+"pic").innerHTML = steps[i].pic;
+        document.getElementById(pfx+"txt").innerHTML = steps[i].text;
+        document.getElementById(pfx+"cnt").textContent = (i+1) + " из " + steps.length;
+        document.getElementById(pfx+"prev").disabled = i===0;
+        document.getElementById(pfx+"next").disabled = i===steps.length-1;
+      }
+      document.getElementById(pfx+"prev").onclick = function(){ if (i>0){ i--; show(); } };
+      document.getElementById(pfx+"next").onclick = function(){ if (i<steps.length-1){ i++; show(); } };
+      show();
+    }
+    stepper("d1", [
+      { pic: boxSVG(3,2,2,{mode:"plain"}),
+        text:"Это <b>прямоугольный параллелепипед</b>. Длинное слово, а на самом деле это просто <b>коробка</b>. Как коробка от обуви, кирпич, шкаф или пакет сока." },
+      { pic: boxSVG(3,2,2,{mode:"pairs", faceText:{front:"перед",top:"верх",right:"бок"}}),
+        text:"Стенки коробки называются <b>гранями</b>. Каждая грань это прямоугольник. Мы видим три грани: <b>перед</b>, <b>верх</b> и <b>бок</b>." },
+      { pic: boxSVG(3,2,2,{mode:"pairs", hidden:true}),
+        text:"Ещё три грани спрятаны сзади (пунктир): <b>низ</b>, <b>зад</b> и <b>второй бок</b>.<div class='big'>Всего у коробки 6 граней</div>" },
+      { pic: boxSVG(3,2,2,{mode:"plain", labels:true}),
+        text:"У коробки три размера: <b>длина</b> (3), <b>ширина</b>, она идёт вглубь (2), и <b>высота</b> (2)." },
+      { pic: boxSVG(3,2,2,{mode:"plain", grid:true}),
+        text:"Эта коробка сложена из маленьких кубиков.<div class='big'>Объём это сколько кубиков внутри</div>" },
+      { pic: boxSVG(3,2,2,{mode:"plain", grid:true, layer:true}),
+        text:"Считаем по слоям. В нижнем слое спереди 3 кубика, а вглубь таких рядов 2.<div class='big'>В слое 3 · 2 = 6 кубиков</div>" },
+      { pic: boxSVG(3,2,2,{mode:"plain", grid:true, layer:true, labels:true}),
+        text:"Слоёв столько, какая высота: 2. Значит, кубиков 6 + 6.<div class='big'>Объём: 6 · 2 = 12</div>" },
+      { pic: boxSVG(3,1,2,{mode:"pairs", grid:true}),
+        text:"А теперь хотим обклеить коробку цветной бумагой со всех сторон.<div class='big'>Площадь поверхности это сколько бумажных квадратиков нужно</div>" },
+      { pic: netSVG(3,1,2,{names:true}),
+        text:"Разрежем бумагу по рёбрам и разложим на столе. Получилась <b>развёртка</b>: 6 прямоугольников, по одному на каждую грань." },
+      { pic: netSVG(3,1,2,{areas:true}),
+        text:"Одинаковые грани одного цвета: перед и зад, верх и низ, два бока. Считаем квадратики на каждой грани и складываем все шесть.<div class='big'>6 + 6 + 3 + 3 + 2 + 2 = 22</div>" }
+    ]);
+
+    // ----- уровни -----
+    // f: поля ответа {l: подпись, v: ответ, c: цвет-метка, why: что сказать, если не так}
+    var LEVELS = [
+      { id:1, title:"Грани", tasks:[
+        { a:3,b:2,c:2, o:{mode:"pairs", hidden:true}, lead:"Сколько всего граней у коробки? Не забудь про спрятанные (пунктир).",
+          f:[{l:"Граней:", v:6, why:"Пересчитай стенки по одной: перед, зад, верх, низ, левый бок, правый бок."}] },
+        { a:4,b:2,c:3, o:{mode:"hi", hi:"front", grid:true}, lead:"Сколько квадратиков на закрашенной грани?",
+          f:[{l:"Квадратиков:", v:12, why:"Сколько квадратиков в одном ряду? Сколько рядов? Перемножь."}] },
+        { a:3,b:2,c:2, o:{mode:"hi", hi:"top", grid:true}, lead:"Сколько квадратиков на закрашенной грани (это верх)?",
+          f:[{l:"Квадратиков:", v:6, why:"Верх нарисован наискосок, но это тоже прямоугольник. Сколько квадратиков в ряду и сколько рядов?"}] },
+        { a:4,b:3,c:2, o:{mode:"hi", hi:"right", grid:true}, lead:"Сколько квадратиков на закрашенной грани (это бок)?",
+          f:[{l:"Квадратиков:", v:6, why:"Бок тоже прямоугольник. Сколько квадратиков в ряду и сколько рядов?"}] }
+      ]},
+      { id:2, title:"Объём", tasks:[
+        { a:3,b:2,c:2, o:{mode:"plain", grid:true, layer:true}, lead:"Сколько кубиков в коробке? Сначала посчитай нижний слой (он оранжевый), потом сколько слоёв.",
+          f:[{l:"В слое:", v:6, why:"Спереди в слое 3 кубика, вглубь 2 ряда: 3 · 2."},{l:"Слоёв:", v:2, why:"Посмотри, сколько кубиков в высоту."},{l:"Всего:", v:12, why:"Кубиков в слое умножь на число слоёв."}] },
+        { a:4,b:2,c:3, o:{mode:"plain", grid:true, layer:true}, lead:"Сколько кубиков в коробке? Сначала нижний слой, потом сколько слоёв.",
+          f:[{l:"В слое:", v:8, why:"Спереди в слое 4 кубика, вглубь 2 ряда: 4 · 2."},{l:"Слоёв:", v:3, why:"Посмотри, сколько кубиков в высоту."},{l:"Всего:", v:24, why:"Кубиков в слое умножь на число слоёв."}] },
+        { a:2,b:2,c:2, o:{mode:"plain", grid:true}, lead:"Сколько кубиков в этом кубе? Объём это сколько кубиков внутри.", hintLayer:true,
+          f:[{l:"Объём:", v:8, why:"Нижний слой 2 · 2 = 4 кубика. Сколько слоёв?"}] },
+        { a:5,b:2,c:2, o:{mode:"plain", grid:true}, lead:"Найди объём коробки: сколько в ней кубиков?", hintLayer:true,
+          f:[{l:"Объём:", v:20, why:"Нижний слой 5 · 2 = 10 кубиков. Сколько слоёв?"}] }
+      ]},
+      { id:3, title:"Площадь поверхности", tasks:[
+        { a:2,b:1,c:1, o:{mode:"pairs", grid:true}, net:true, lead:"Сколько бумажных квадратиков нужно, чтобы обклеить коробку? Рядом её развёртка.",
+          f:[{l:'<span class="tag" style="background:#f6b45a"></span>Перед:', v:2},{l:'<span class="tag" style="background:#78bef0"></span>Верх:', v:2},{l:'<span class="tag" style="background:#82cd96"></span>Бок:', v:1},{l:"Вся поверхность:", v:10}] },
+        { a:3,b:2,c:1, o:{mode:"pairs", grid:true}, net:true, lead:"Найди площадь поверхности коробки. Рядом её развёртка.",
+          f:[{l:'<span class="tag" style="background:#f6b45a"></span>Перед:', v:3},{l:'<span class="tag" style="background:#78bef0"></span>Верх:', v:6},{l:'<span class="tag" style="background:#82cd96"></span>Бок:', v:2},{l:"Вся поверхность:", v:22}] },
+        { a:2,b:2,c:2, o:{mode:"pairs", grid:true}, lead:"Найди площадь поверхности куба. Если трудно, нажми «Показать развёртку».",
+          f:[{l:'<span class="tag" style="background:#f6b45a"></span>Перед:', v:4},{l:'<span class="tag" style="background:#78bef0"></span>Верх:', v:4},{l:'<span class="tag" style="background:#82cd96"></span>Бок:', v:4},{l:"Вся поверхность:", v:24}] },
+        { a:4,b:2,c:1, o:{mode:"pairs", grid:true}, lead:"Найди площадь поверхности коробки. Если трудно, нажми «Показать развёртку».",
+          f:[{l:'<span class="tag" style="background:#f6b45a"></span>Перед:', v:4},{l:'<span class="tag" style="background:#78bef0"></span>Верх:', v:8},{l:'<span class="tag" style="background:#82cd96"></span>Бок:', v:2},{l:"Вся поверхность:", v:28}] }
+      ]},
+      { id:4, title:"★ Коробка без клеточек", tasks:[
+        { a:5,b:2,c:1, o:{mode:"pairs", labels:true}, lead:"Клеточек нет, есть только размеры. Найди объём и площадь поверхности.",
+          f:[{l:"Объём:", v:10, why:"Объём: длина · ширина · высота."},{l:"Площадь поверхности:", v:34, why:"Перед 5 · 1, верх 5 · 2, бок 2 · 1. Каждой грани по две штуки."}] },
+        { a:3,b:3,c:3, o:{mode:"pairs", labels:true}, lead:"Это куб: все размеры по 3. Найди объём и площадь поверхности.",
+          f:[{l:"Объём:", v:27, why:"Слой 3 · 3 = 9 кубиков, слоёв 3."},{l:"Площадь поверхности:", v:54, why:"Каждая грань 3 · 3 = 9, а граней 6."}] },
+        { a:6,b:2,c:2, o:{mode:"pairs", labels:true}, lead:"Найди объём и площадь поверхности.",
+          f:[{l:"Объём:", v:24, why:"Объём: длина · ширина · высота."},{l:"Площадь поверхности:", v:56, why:"Перед 6 · 2, верх 6 · 2, бок 2 · 2. Каждой грани по две штуки."}] }
+      ]}
+    ];
+    var MAIN = 3;
+    // подсказки к площади поверхности
+    LEVELS[2].tasks.forEach(function(T){
+      T.f[0].why = "Перед: сколько квадратиков в ряду и сколько рядов? Перемножь.";
+      T.f[1].why = "Верх: сколько квадратиков в ряду и сколько рядов? Перемножь.";
+      T.f[2].why = "Бок: сколько квадратиков в ряду и сколько рядов? Перемножь.";
+      T.f[3].why = "Граней 6: перед и зад, верх и низ, два бока. Сложи все шесть.";
+    });
+
+    var current = 1;
+    function unlocked(id){ return student.admin || id===1 || P.done[id-1]; }
+    function renderLevels(){
+      var box = document.getElementById("levels"); box.innerHTML = "";
+      LEVELS.forEach(function(L){
+        var b = el("button","lvl" + (P.done[L.id] ? " done":""));
+        b.setAttribute("aria-pressed", String(current===L.id));
+        b.disabled = !unlocked(L.id);
+        b.innerHTML = L.id + ". " + L.title + ' <span class="st">' + (P.done[L.id] ? "✓ пройден" : (unlocked(L.id) ? "" : "🔒")) + "</span>";
+        b.addEventListener("click", function(){ current = L.id; start(); });
+        box.appendChild(b);
+      });
+      if (P.done[MAIN]){
+        var f = el("button","lvl");
+        f.setAttribute("aria-pressed", String(current===0));
+        f.innerHTML = "🏆 Кодовое слово";
+        f.addEventListener("click", function(){ current = 0; start(); });
+        box.appendChild(f);
+      }
+    }
+    function start(){
+      renderLevels();
+      var root = document.getElementById("stage"); root.innerHTML = "";
+      if (current === 0) return finale(root);
+      var L = LEVELS[current-1];
+      var k = P.idx[L.id] || 0; if (P.done[L.id] || k >= L.tasks.length) k = 0;
+      play(root, L, k);
+    }
+
+    function parse(v){ v = String(v||"").trim().replace(",", ".").replace(/\s+/g,""); if (!/^\d+(\.\d+)?$/.test(v)) return null; return Number(v); }
+
+    function play(root, L, k){
+      var T = L.tasks[k], showNet = !!T.net, showLayer = false, errs = 0;
+      var card = el("div","card");
+      var tools = "";
+      if (L.id === 3 && !T.net) tools = '<button class="b ghost" id="netb">Показать развёртку</button>';
+      if (T.hintLayer) tools = '<button class="b ghost" id="layb">Показать нижний слой</button>';
+      card.innerHTML = '<div class="task-head"><h2>' + L.title + '</h2><span class="counter">Задача ' + (k+1) + " из " + L.tasks.length + "</span></div>" +
+        '<p class="lead">' + T.lead + "</p>" +
+        '<div class="pics"><div id="pic"></div><div id="net"></div></div>' +
+        (tools ? '<div class="tools-row">' + tools + "</div>" : "") +
+        '<div class="ans-row" id="ans"></div><div class="msg" id="msg"></div>';
+      root.appendChild(card);
+      var msg = card.querySelector("#msg"), ans = card.querySelector("#ans");
+
+      function draw(){
+        var o = {}; for (var x in T.o) o[x] = T.o[x];
+        if (showLayer) o.layer = true;
+        card.querySelector("#pic").innerHTML = boxSVG(T.a, T.b, T.c, o);
+        var nb = card.querySelector("#net");
+        nb.innerHTML = showNet ? netSVG(T.a, T.b, T.c, {}) : "";
+        nb.style.display = showNet ? "" : "none";
+      }
+      var nbtn = card.querySelector("#netb"); if (nbtn) nbtn.onclick = function(){ showNet = true; nbtn.disabled = true; draw(); };
+      var lbtn = card.querySelector("#layb"); if (lbtn) lbtn.onclick = function(){ showLayer = true; lbtn.disabled = true; draw(); };
+
+      ans.innerHTML = T.f.map(function(f, i){
+        return '<label class="fld"><span>' + f.l + '</span><input class="num" id="v' + i + '" inputmode="numeric" autocomplete="off"></label>';
+      }).join("") + '<button class="b" id="ok">Проверить</button>';
+      var inputs = T.f.map(function(f, i){ return card.querySelector("#v"+i); });
+
+      function go(){
+        var firstBad = -1, empty = false, vals = [];
+        inputs.forEach(function(inp, i){
+          var v = parse(inp.value); vals.push(v);
+          inp.classList.remove("wrong","right");
+          if (v === null){ empty = true; return; }
+          if (v === T.f[i].v) inp.classList.add("right");
+          else { inp.classList.add("wrong"); if (firstBad < 0) firstBad = i; }
+        });
+        if (firstBad < 0 && empty) return setMsg(msg,"warn","Заполни все окошки числами.");
+        if (firstBad < 0) return solved();
+        errs++;
+        var t = "Пока не так. " + T.f[firstBad].why;
+        // частая ошибка: сложил только три видимые грани
+        if (L.id === 3 && firstBad === 3 && vals[3] === T.f[0].v + T.f[1].v + T.f[2].v)
+          t = "Ты сложил только три грани, которые видно. А граней 6: каждая есть два раза (перед и зад, верх и низ, два бока).";
+        if (L.id === 4 && firstBad === 1 && vals[1] === (T.a*T.c + T.a*T.b + T.b*T.c))
+          t = "Это только три грани, которые видно. А граней 6: каждая есть два раза.";
+        if (L.id === 3 && !showNet && errs >= 2) t += " Нажми «Показать развёртку».";
+        if (T.hintLayer && !showLayer && errs >= 1) t += " Можно нажать «Показать нижний слой».";
+        setMsg(msg,"bad",t);
+      }
+      card.querySelector("#ok").onclick = go;
+      inputs.forEach(function(inp, i){
+        inp.addEventListener("keydown", function(e){
+          if (e.key !== "Enter") return;
+          if (i < inputs.length-1 && !inputs[i+1].value) inputs[i+1].focus(); else go();
+        });
+      });
+
+      function solved(){
+        inputs.forEach(function(x){ x.disabled = true; });
+        card.querySelector("#ok").disabled = true;
+        if (L.id === 3 || L.id === 2) { showNet = L.id === 3; draw(); }
+        var last = k+1 >= L.tasks.length;
+        if (last){
+          var wasDone = P.done[L.id];
+          P.done[L.id] = true; P.idx[L.id] = 0; saveP();
+          if (!wasDone) sendLevel(L.id, L.title, "решено");
+          var nextTxt = L.id < MAIN ? "Следующий уровень →" : (L.id === MAIN ? "К кодовому слову →" : "К кодовому слову →");
+          setMsg(msg,"ok","Верно! Уровень пройден! 🎉" + '<div style="margin-top:8px"><button class="b good" id="nx">' + nextTxt + "</button></div>");
+          msg.querySelector("#nx").onclick = function(){ current = L.id < MAIN ? L.id + 1 : 0; start(); window.scrollTo(0, document.getElementById("levels").offsetTop - 10); };
+        } else {
+          P.idx[L.id] = k+1; saveP();
+          setMsg(msg,"ok","Верно! 🎉" + '<div style="margin-top:8px"><button class="b good" id="nx">Дальше →</button></div>');
+          msg.querySelector("#nx").onclick = function(){ start(); };
+        }
+      }
+      draw();
+    }
+
+    function finale(root){
+      var card = el("div","card final");
+      card.innerHTML = '<div class="big">🏆</div><h2>Три уровня пройдены!</h2>' +
+        "<p>Вот кодовое слово. Впиши его в домашнем задании:</p>" +
+        '<div class="code">' + CODE_WORD + "</div>" +
+        (P.done[4] ? "<p>И уровень ★ тоже пройден. Здорово!</p>" :
+          '<p class="small-note">Хочешь ещё? Попробуй уровень ★: там коробки без клеточек, только размеры.</p>') +
+        '<a class="b" style="display:inline-block;text-decoration:none;margin-top:6px;padding:9px 16px;border-radius:9px;background:var(--accent);color:#fff;font-weight:600" href="index.html">← К заданиям</a>';
+      root.appendChild(card);
+    }
+
+    current = !P.done[1] ? 1 : !P.done[2] ? 2 : !P.done[3] ? 3 : 0;
+    start();
+  })();
+  </script>
+</body>
+</html>
