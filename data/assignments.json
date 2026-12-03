@@ -16892,6 +16892,96 @@
      "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
     }
    ]
+  },
+  {
+   "id": "antdz5",
+   "title": "ДЗ №5 — движение по реке",
+   "students": [
+    "anton"
+   ],
+   "kind": "homework",
+   "deadline": "2026-12-08T12:00:00+01:00",
+   "intro": "Ответ вводи числом. Решение коротко записывай в тетради: какие скорости нашёл и как.",
+   "problems": [
+    {
+     "id": "antdz5-01",
+     "section": "Скорости",
+     "statement": "<b>1.</b> Собственная скорость лодки 14 км/ч, скорость течения 3 км/ч. Найди скорость лодки по течению и против течения.<svg viewBox=\"0 0 520 150\" style=\"width:520px;max-width:100%;height:auto;display:block;margin:10px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"22\" width=\"520\" height=\"106\" fill=\"#dceaf8\"/><line x1=\"0\" y1=\"22\" x2=\"520\" y2=\"22\" stroke=\"#9ab\" /><line x1=\"0\" y1=\"128\" x2=\"520\" y2=\"128\" stroke=\"#9ab\"/><line x1=\"20\" y1=\"116\" x2=\"100\" y2=\"116\" stroke=\"#3f6fa8\" stroke-width=\"2\"/><path d=\"M110,116 L98,110 L98,122 z\" fill=\"#3f6fa8\"/><text x=\"65\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" fill=\"#3f6fa8\" font-family=\"Arial,sans-serif\">течение 3 км/ч</text><polygon points=\"68,48 104,48 114,55 104,62 68,62\" fill=\"#fff\" stroke=\"#2f7d4f\" stroke-width=\"2\"/><rect x=\"84\" y=\"50\" width=\"12\" height=\"10\" fill=\"#2f7d4f\" opacity=\".35\"/><line x1=\"125\" y1=\"55\" x2=\"220\" y2=\"55\" stroke=\"#2f7d4f\" stroke-width=\"3\"/><path d=\"M230,55 L218,49 L218,61 z\" fill=\"#2f7d4f\"/><text x=\"175\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2f7d4f\" font-family=\"Arial,sans-serif\">по течению: ?</text><polygon points=\"452,78 416,78 406,85 416,92 452,92\" fill=\"#fff\" stroke=\"#b04a3a\" stroke-width=\"2\"/><rect x=\"424\" y=\"80\" width=\"12\" height=\"10\" fill=\"#b04a3a\" opacity=\".35\"/><line x1=\"395\" y1=\"85\" x2=\"300\" y2=\"85\" stroke=\"#b04a3a\" stroke-width=\"3\"/><path d=\"M290,85 L302,79 L302,91 z\" fill=\"#b04a3a\"/><text x=\"345\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b04a3a\" font-family=\"Arial,sans-serif\">против течения: ?</text></svg>",
+     "fields": [
+      {
+       "label": "по течению, км/ч",
+       "answer_hash": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3"
+      },
+      {
+       "label": "против течения, км/ч",
+       "answer_hash": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8"
+      }
+     ],
+     "section_note": "По течению v + u, против течения v − u, плот плывёт со скоростью течения u."
+    },
+    {
+     "id": "antdz5-02",
+     "section": "Скорости",
+     "statement": "<b>2.</b> Скорость катера по течению 25 км/ч, против течения 19 км/ч. Найди собственную скорость катера и скорость течения.<svg viewBox=\"0 0 520 150\" style=\"width:520px;max-width:100%;height:auto;display:block;margin:10px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"22\" width=\"520\" height=\"106\" fill=\"#dceaf8\"/><line x1=\"0\" y1=\"22\" x2=\"520\" y2=\"22\" stroke=\"#9ab\" /><line x1=\"0\" y1=\"128\" x2=\"520\" y2=\"128\" stroke=\"#9ab\"/><line x1=\"20\" y1=\"116\" x2=\"100\" y2=\"116\" stroke=\"#3f6fa8\" stroke-width=\"2\"/><path d=\"M110,116 L98,110 L98,122 z\" fill=\"#3f6fa8\"/><text x=\"65\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" fill=\"#3f6fa8\" font-family=\"Arial,sans-serif\">течение ?</text><polygon points=\"68,48 104,48 114,55 104,62 68,62\" fill=\"#fff\" stroke=\"#2f7d4f\" stroke-width=\"2\"/><rect x=\"84\" y=\"50\" width=\"12\" height=\"10\" fill=\"#2f7d4f\" opacity=\".35\"/><line x1=\"125\" y1=\"55\" x2=\"220\" y2=\"55\" stroke=\"#2f7d4f\" stroke-width=\"3\"/><path d=\"M230,55 L218,49 L218,61 z\" fill=\"#2f7d4f\"/><text x=\"175\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2f7d4f\" font-family=\"Arial,sans-serif\">25 км/ч</text><polygon points=\"452,78 416,78 406,85 416,92 452,92\" fill=\"#fff\" stroke=\"#b04a3a\" stroke-width=\"2\"/><rect x=\"424\" y=\"80\" width=\"12\" height=\"10\" fill=\"#b04a3a\" opacity=\".35\"/><line x1=\"395\" y1=\"85\" x2=\"300\" y2=\"85\" stroke=\"#b04a3a\" stroke-width=\"3\"/><path d=\"M290,85 L302,79 L302,91 z\" fill=\"#b04a3a\"/><text x=\"345\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b04a3a\" font-family=\"Arial,sans-serif\">19 км/ч</text></svg>",
+     "fields": [
+      {
+       "label": "собственная скорость, км/ч",
+       "answer_hash": "785f3ec7eb32f30b90cd0fcf3657d388b5ff4297f2f9716ff66e9b69c05ddd09"
+      },
+      {
+       "label": "скорость течения, км/ч",
+       "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+      }
+     ]
+    },
+    {
+     "id": "antdz5-03",
+     "section": "Скорости",
+     "statement": "<b>3.</b> Плот проплыл 15 км за 5 часов. Лодка с собственной скоростью 10 км/ч плывёт против течения этой реки. Какова её скорость?<svg viewBox=\"0 0 520 150\" style=\"width:520px;max-width:100%;height:auto;display:block;margin:10px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"22\" width=\"520\" height=\"106\" fill=\"#dceaf8\"/><line x1=\"0\" y1=\"22\" x2=\"520\" y2=\"22\" stroke=\"#9ab\" /><line x1=\"0\" y1=\"128\" x2=\"520\" y2=\"128\" stroke=\"#9ab\"/><line x1=\"20\" y1=\"116\" x2=\"100\" y2=\"116\" stroke=\"#3f6fa8\" stroke-width=\"2\"/><path d=\"M110,116 L98,110 L98,122 z\" fill=\"#3f6fa8\"/><text x=\"65\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" fill=\"#3f6fa8\" font-family=\"Arial,sans-serif\">течение</text><rect x=\"62\" y=\"47\" width=\"9\" height=\"16\" fill=\"#e9d3a8\" stroke=\"#8a6a3a\"/><rect x=\"71\" y=\"47\" width=\"9\" height=\"16\" fill=\"#e9d3a8\" stroke=\"#8a6a3a\"/><rect x=\"80\" y=\"47\" width=\"9\" height=\"16\" fill=\"#e9d3a8\" stroke=\"#8a6a3a\"/><rect x=\"89\" y=\"47\" width=\"9\" height=\"16\" fill=\"#e9d3a8\" stroke=\"#8a6a3a\"/><line x1=\"110\" y1=\"55\" x2=\"220\" y2=\"55\" stroke=\"#3f6fa8\" stroke-width=\"3\"/><path d=\"M230,55 L218,49 L218,61 z\" fill=\"#3f6fa8\"/><text x=\"170\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" fill=\"#3f6fa8\" font-family=\"Arial,sans-serif\">15 км за 5 ч</text><polygon points=\"452,78 416,78 406,85 416,92 452,92\" fill=\"#fff\" stroke=\"#b04a3a\" stroke-width=\"2\"/><rect x=\"424\" y=\"80\" width=\"12\" height=\"10\" fill=\"#b04a3a\" opacity=\".35\"/><line x1=\"395\" y1=\"85\" x2=\"300\" y2=\"85\" stroke=\"#b04a3a\" stroke-width=\"3\"/><path d=\"M290,85 L302,79 L302,91 z\" fill=\"#b04a3a\"/><text x=\"345\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b04a3a\" font-family=\"Arial,sans-serif\">?</text></svg>",
+     "answer_hash": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+    },
+    {
+     "id": "antdz5-04",
+     "section": "Задачи",
+     "statement": "<b>4.</b> Пристани A и B стоят на реке, течение идёт от A к B. Расстояние между ними 72 км. Собственная скорость катера 21 км/ч, скорость течения 3 км/ч. Сколько часов катер плывёт от A до B и сколько обратно?<svg viewBox=\"0 0 520 160\" style=\"width:520px;max-width:100%;height:auto;display:block;margin:10px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"26\" width=\"520\" height=\"104\" fill=\"#dceaf8\"/><rect x=\"54\" y=\"4\" width=\"12\" height=\"22\" fill=\"#8a6a3a\"/><text x=\"60\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334\" font-family=\"Arial,sans-serif\" font-weight=\"700\">A</text><rect x=\"454\" y=\"4\" width=\"12\" height=\"22\" fill=\"#8a6a3a\"/><text x=\"460\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334\" font-family=\"Arial,sans-serif\" font-weight=\"700\">B</text><line x1=\"90\" y1=\"62\" x2=\"420\" y2=\"62\" stroke=\"#2f7d4f\" stroke-width=\"3\"/><path d=\"M430,62 L418,56 L418,68 z\" fill=\"#2f7d4f\"/><text x=\"260\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2f7d4f\" font-family=\"Arial,sans-serif\">туда: ? ч</text><line x1=\"430\" y1=\"92\" x2=\"100\" y2=\"92\" stroke=\"#b04a3a\" stroke-width=\"3\"/><path d=\"M90,92 L102,86 L102,98 z\" fill=\"#b04a3a\"/><text x=\"260\" y=\"114\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b04a3a\" font-family=\"Arial,sans-serif\">обратно: ? ч</text><line x1=\"400\" y1=\"122\" x2=\"470\" y2=\"122\" stroke=\"#3f6fa8\" stroke-width=\"2\"/><path d=\"M480,122 L468,116 L468,128 z\" fill=\"#3f6fa8\"/><text x=\"440\" y=\"116\" text-anchor=\"middle\" font-size=\"12\" fill=\"#3f6fa8\" font-family=\"Arial,sans-serif\">течение 3</text><line x1=\"60\" y1=\"138\" x2=\"460\" y2=\"138\" stroke=\"#334\"/><text x=\"260\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" fill=\"#334\" font-family=\"Arial,sans-serif\">72 км</text></svg>",
+     "fields": [
+      {
+       "label": "от A до B, ч",
+       "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+      },
+      {
+       "label": "от B до A, ч",
+       "answer_hash": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      }
+     ]
+    },
+    {
+     "id": "antdz5-05",
+     "section": "Задачи",
+     "statement": "<b>5.</b> Катер шёл 2 часа по течению и 3 часа против течения и всего прошёл 82 км. Скорость течения 3 км/ч. Найди собственную скорость катера.",
+     "answer_hash": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+     "section_note": "Обозначь собственную скорость за x и составь уравнение."
+    },
+    {
+     "id": "antdz5-06",
+     "section": "Задачи",
+     "statement": "<b>6.</b> За 6 часов против течения лодка проходит столько же, сколько за 4 часа по течению. Скорость течения 3 км/ч. Найди собственную скорость лодки.<svg viewBox=\"0 0 520 160\" style=\"width:520px;max-width:100%;height:auto;display:block;margin:10px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"26\" width=\"520\" height=\"104\" fill=\"#dceaf8\"/><rect x=\"54\" y=\"4\" width=\"12\" height=\"22\" fill=\"#8a6a3a\"/><text x=\"60\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334\" font-family=\"Arial,sans-serif\" font-weight=\"700\">A</text><rect x=\"454\" y=\"4\" width=\"12\" height=\"22\" fill=\"#8a6a3a\"/><text x=\"460\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334\" font-family=\"Arial,sans-serif\" font-weight=\"700\">B</text><line x1=\"90\" y1=\"62\" x2=\"420\" y2=\"62\" stroke=\"#2f7d4f\" stroke-width=\"3\"/><path d=\"M430,62 L418,56 L418,68 z\" fill=\"#2f7d4f\"/><text x=\"260\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2f7d4f\" font-family=\"Arial,sans-serif\">4 ч по течению</text><line x1=\"430\" y1=\"92\" x2=\"100\" y2=\"92\" stroke=\"#b04a3a\" stroke-width=\"3\"/><path d=\"M90,92 L102,86 L102,98 z\" fill=\"#b04a3a\"/><text x=\"260\" y=\"114\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b04a3a\" font-family=\"Arial,sans-serif\">6 ч против течения</text><line x1=\"400\" y1=\"122\" x2=\"470\" y2=\"122\" stroke=\"#3f6fa8\" stroke-width=\"2\"/><path d=\"M480,122 L468,116 L468,128 z\" fill=\"#3f6fa8\"/><text x=\"440\" y=\"116\" text-anchor=\"middle\" font-size=\"12\" fill=\"#3f6fa8\" font-family=\"Arial,sans-serif\">течение</text><line x1=\"60\" y1=\"138\" x2=\"460\" y2=\"138\" stroke=\"#334\"/><text x=\"260\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" fill=\"#334\" font-family=\"Arial,sans-serif\">одно и то же расстояние</text></svg>",
+     "answer_hash": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb"
+    },
+    {
+     "id": "antdz5-07",
+     "section": "Течение не мешает",
+     "statement": "<b>7.</b> От пристани одновременно отплыли плот (вниз по течению) и катер (вверх по течению). Собственная скорость катера 16 км/ч. Какое расстояние будет между ними через 3 часа? Скорость течения неизвестна.<svg viewBox=\"0 0 520 150\" style=\"width:520px;max-width:100%;height:auto;display:block;margin:10px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"22\" width=\"520\" height=\"106\" fill=\"#dceaf8\"/><line x1=\"0\" y1=\"22\" x2=\"520\" y2=\"22\" stroke=\"#9ab\" /><line x1=\"0\" y1=\"128\" x2=\"520\" y2=\"128\" stroke=\"#9ab\"/><line x1=\"380\" y1=\"116\" x2=\"460\" y2=\"116\" stroke=\"#3f6fa8\" stroke-width=\"2\"/><path d=\"M470,116 L458,110 L458,122 z\" fill=\"#3f6fa8\"/><text x=\"425\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" fill=\"#3f6fa8\" font-family=\"Arial,sans-serif\">течение</text><rect x=\"282\" y=\"47\" width=\"9\" height=\"16\" fill=\"#e9d3a8\" stroke=\"#8a6a3a\"/><rect x=\"291\" y=\"47\" width=\"9\" height=\"16\" fill=\"#e9d3a8\" stroke=\"#8a6a3a\"/><rect x=\"300\" y=\"47\" width=\"9\" height=\"16\" fill=\"#e9d3a8\" stroke=\"#8a6a3a\"/><rect x=\"309\" y=\"47\" width=\"9\" height=\"16\" fill=\"#e9d3a8\" stroke=\"#8a6a3a\"/><line x1=\"330\" y1=\"55\" x2=\"430\" y2=\"55\" stroke=\"#3f6fa8\" stroke-width=\"3\"/><path d=\"M440,55 L428,49 L428,61 z\" fill=\"#3f6fa8\"/><text x=\"385\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" fill=\"#3f6fa8\" font-family=\"Arial,sans-serif\">плот</text><polygon points=\"242,78 206,78 196,85 206,92 242,92\" fill=\"#fff\" stroke=\"#b04a3a\" stroke-width=\"2\"/><rect x=\"214\" y=\"80\" width=\"12\" height=\"10\" fill=\"#b04a3a\" opacity=\".35\"/><line x1=\"185\" y1=\"85\" x2=\"80\" y2=\"85\" stroke=\"#b04a3a\" stroke-width=\"3\"/><path d=\"M70,85 L82,79 L82,91 z\" fill=\"#b04a3a\"/><text x=\"130\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b04a3a\" font-family=\"Arial,sans-serif\">катер 16 км/ч</text><line x1=\"260\" y1=\"28\" x2=\"260\" y2=\"110\" stroke=\"#334\" stroke-dasharray=\"4 3\"/><text x=\"260\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334\" font-family=\"Arial,sans-serif\">пристань</text></svg>",
+     "answer_hash": "98010bd9270f9b100b6214a21754fd33bdc8d41b2bc9f9dd16ff54d3c34ffd71",
+     "section_note": "Вспомни задачу 10 с урока: течение несёт катер и плот одинаково."
+    },
+    {
+     "id": "antdz5-08",
+     "section": "★ Посложнее",
+     "statement": "<b>8.</b> Катер проходит путь от A до B по течению за 4 часа, а обратно за 6 часов. За сколько часов этот путь проплывёт плот?<svg viewBox=\"0 0 520 160\" style=\"width:520px;max-width:100%;height:auto;display:block;margin:10px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"26\" width=\"520\" height=\"104\" fill=\"#dceaf8\"/><rect x=\"54\" y=\"4\" width=\"12\" height=\"22\" fill=\"#8a6a3a\"/><text x=\"60\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334\" font-family=\"Arial,sans-serif\" font-weight=\"700\">A</text><rect x=\"454\" y=\"4\" width=\"12\" height=\"22\" fill=\"#8a6a3a\"/><text x=\"460\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334\" font-family=\"Arial,sans-serif\" font-weight=\"700\">B</text><line x1=\"90\" y1=\"62\" x2=\"420\" y2=\"62\" stroke=\"#2f7d4f\" stroke-width=\"3\"/><path d=\"M430,62 L418,56 L418,68 z\" fill=\"#2f7d4f\"/><text x=\"260\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" fill=\"#2f7d4f\" font-family=\"Arial,sans-serif\">4 ч</text><line x1=\"430\" y1=\"92\" x2=\"100\" y2=\"92\" stroke=\"#b04a3a\" stroke-width=\"3\"/><path d=\"M90,92 L102,86 L102,98 z\" fill=\"#b04a3a\"/><text x=\"260\" y=\"114\" text-anchor=\"middle\" font-size=\"14\" fill=\"#b04a3a\" font-family=\"Arial,sans-serif\">6 ч</text><line x1=\"400\" y1=\"122\" x2=\"470\" y2=\"122\" stroke=\"#3f6fa8\" stroke-width=\"2\"/><path d=\"M480,122 L468,116 L468,128 z\" fill=\"#3f6fa8\"/><text x=\"440\" y=\"116\" text-anchor=\"middle\" font-size=\"12\" fill=\"#3f6fa8\" font-family=\"Arial,sans-serif\">течение</text><line x1=\"60\" y1=\"138\" x2=\"460\" y2=\"138\" stroke=\"#334\"/><text x=\"260\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" fill=\"#334\" font-family=\"Arial,sans-serif\">плот: ? ч</text></svg>",
+     "answer_hash": "c2356069e9d1e79ca924378153cfbbfb4d4416b1f99d41a2940bfdb66c5319db"
+    }
+   ]
   }
  ]
 }
