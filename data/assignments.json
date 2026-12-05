@@ -16303,8 +16303,8 @@
     19,
     3
    ],
-   "deadline": "2026-12-05T16:00:00",
-   "intro": "Срок продлён до субботы 5 декабря, до занятия.",
+   "deadline": "2026-12-10T16:00:00",
+   "intro": "Срок продлён до четверга 10 декабря, до занятия.",
    "problems": [
     {
      "id": "timdz16-01",
@@ -16593,8 +16593,8 @@
    "task_numbers": [
     15
    ],
-   "deadline": "2026-12-05T16:00:00",
-   "intro": "Дедлайн суббота 5 декабря, до занятия. К этому же сроку доделай задачи 2-7 из ДЗ №16.",
+   "deadline": "2026-12-10T16:00:00",
+   "intro": "Срок продлён до четверга 10 декабря, до занятия.",
    "problems": [
     {
      "id": "timdz17-01",
@@ -17291,6 +17291,187 @@
      "section": "Повторение к пробнику: вероятность",
      "statement": "В торговом центре два одинаковых автомата продают кофе. Вероятность того, что к концу дня в каждом из автоматов закончится кофе, равна 0,3 независимо от состояния другого автомата. Найдите вероятность того, что кофе останется хотя бы в одном из автоматов.",
      "answer_hash": "57d11d85094fc3ae6eb63609b29714b7e76feb15342e6c999cbb5433806c6834"
+    }
+   ]
+  },
+  {
+   "id": "timdz18",
+   "title": "ДЗ №18 — тригонометрия: формулы приведения, значения выражений, уравнения",
+   "students": [
+    "timur"
+   ],
+   "kind": "homework",
+   "task_numbers": [
+    7,
+    6
+   ],
+   "deadline": "2026-12-10T16:00:00",
+   "intro": "Сначала тренажёр (задача 1), потом задачи. Ответ вводи числом. Срок: четверг 10 декабря, до занятия. ДЗ №16 и №17 тоже доделать до четверга.",
+   "problems": [
+    {
+     "id": "timdz18-01",
+     "task_number": 7,
+     "section": "Часть 1. Тренажёр формул приведения",
+     "statement": "<b>1.</b> Пройди <a href=\"trainer.html\"><b>тренажёр формул приведения</b></a> в режиме «Тренировка» и добейся серии 15 правильных ответов подряд. Когда получится, впиши сюда число 15.",
+     "answer_hash": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+     "section_note": "Начни с тренажёра, он разогревает перед задачами ниже."
+    },
+    {
+     "id": "timdz18-02",
+     "task_number": 7,
+     "section": "Часть 2. Задание 7: табличные значения и периодичность",
+     "statement": "<b>2.</b> Найдите значение выражения $4\\sqrt2\\cos\\dfrac{\\pi}{4}\\cos\\dfrac{7\\pi}{3}$.",
+     "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "bank": "7-133"
+    },
+    {
+     "id": "timdz18-03",
+     "task_number": 7,
+     "section": "Часть 2. Задание 7: табличные значения и периодичность",
+     "statement": "<b>3.</b> Найдите значение выражения $-4\\sqrt3\\cos(-750^\\circ)$.",
+     "answer_hash": "03b26944890929ff751653acb2f2af795cee38f937f379f52ed654a68ce91216",
+     "bank": "7-135"
+    },
+    {
+     "id": "timdz18-04",
+     "task_number": 7,
+     "section": "Часть 2. Задание 7: табличные значения и периодичность",
+     "statement": "<b>4.</b> Найдите значение выражения $12\\sin150^\\circ\\cdot\\cos120^\\circ$.",
+     "answer_hash": "615bdd17c2556f82f384392ea8557f8cc88b03501c759e23093ab0b2a9b5cd48",
+     "bank": "7-139"
+    },
+    {
+     "id": "timdz18-05",
+     "task_number": 7,
+     "section": "Часть 3. Задание 7: формулы приведения",
+     "statement": "<b>5.</b> Найдите значение выражения $\\dfrac{3\\cos(\\pi-\\beta)+\\sin\\left(\\dfrac{\\pi}{2}+\\beta\\right)}{\\cos(\\beta+3\\pi)}$.",
+     "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "bank": "7-141"
+    },
+    {
+     "id": "timdz18-06",
+     "task_number": 7,
+     "section": "Часть 3. Задание 7: формулы приведения",
+     "statement": "<b>6.</b> Найдите значение выражения $7\\cos(\\pi+\\beta)-2\\sin\\left(\\dfrac{\\pi}{2}+\\beta\\right)$, если $\\cos\\beta=-\\dfrac13$.",
+     "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "bank": "7-153"
+    },
+    {
+     "id": "timdz18-07",
+     "task_number": 7,
+     "section": "Часть 3. Задание 7: формулы приведения",
+     "statement": "<b>7.</b> Найдите значение выражения $\\dfrac{5\\cos29^\\circ}{\\sin61^\\circ}$.",
+     "answer_hash": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "bank": "7-155"
+    },
+    {
+     "id": "timdz18-08",
+     "task_number": 7,
+     "section": "Часть 3. Задание 7: формулы приведения",
+     "statement": "<b>8.</b> Найдите значение выражения $\\dfrac{4\\cos146^\\circ}{\\cos34^\\circ}$.",
+     "answer_hash": "e5e0093f285a4fb94c3fcc2ad7fd04edd10d429ccda87a9aa5e4718efadf182e",
+     "bank": "7-157"
+    },
+    {
+     "id": "timdz18-09",
+     "task_number": 7,
+     "section": "Часть 3. Задание 7: формулы приведения",
+     "statement": "<b>9.</b> Найдите значение выражения $7\\operatorname{tg}13^\\circ\\cdot\\operatorname{tg}77^\\circ$.",
+     "answer_hash": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+     "bank": "7-161"
+    },
+    {
+     "id": "timdz18-10",
+     "task_number": 7,
+     "section": "Часть 4. Задание 7: основное тождество и знак по четверти",
+     "statement": "<b>10.</b> Найдите $\\operatorname{tg}\\alpha$, если $\\cos\\alpha=\\dfrac{\\sqrt{10}}{10}$ и $\\alpha\\in\\left(\\dfrac{3\\pi}{2};\\,2\\pi\\right)$.",
+     "answer_hash": "615bdd17c2556f82f384392ea8557f8cc88b03501c759e23093ab0b2a9b5cd48",
+     "bank": "7-145"
+    },
+    {
+     "id": "timdz18-11",
+     "task_number": 7,
+     "section": "Часть 4. Задание 7: основное тождество и знак по четверти",
+     "statement": "<b>11.</b> Найдите $\\sin\\left(\\dfrac{7\\pi}{2}-\\alpha\\right)$, если $\\sin\\alpha=0{,}8$ и $\\alpha\\in\\left(\\dfrac{\\pi}{2};\\,\\pi\\right)$.",
+     "answer_hash": "b4af4e0d40391d3a00179d935c63b7e15ba8cd3dfa29f218dedc270bd3eb3e79",
+     "bank": "7-150"
+    },
+    {
+     "id": "timdz18-12",
+     "task_number": 7,
+     "section": "Часть 5. Задание 7: двойной угол и деление на cos",
+     "statement": "<b>12.</b> Найдите $9\\cos2\\alpha$, если $\\cos\\alpha=\\dfrac13$.",
+     "answer_hash": "a770d3270c9dcdedf12ed9fd70444f7c8a95c26cae3cae9bd867499090a2f14b",
+     "bank": "7-143"
+    },
+    {
+     "id": "timdz18-13",
+     "task_number": 7,
+     "section": "Часть 5. Задание 7: двойной угол и деление на cos",
+     "statement": "<b>13.</b> Найдите значение выражения $\\dfrac{12\\sin11^\\circ\\cdot\\cos11^\\circ}{\\sin22^\\circ}$.",
+     "answer_hash": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "bank": "7-162"
+    },
+    {
+     "id": "timdz18-14",
+     "task_number": 7,
+     "section": "Часть 5. Задание 7: двойной угол и деление на cos",
+     "statement": "<b>14.</b> Найдите значение выражения $8\\sin\\dfrac{5\\pi}{12}\\cdot\\cos\\dfrac{5\\pi}{12}$.",
+     "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+     "bank": "7-175"
+    },
+    {
+     "id": "timdz18-15",
+     "task_number": 7,
+     "section": "Часть 5. Задание 7: двойной угол и деление на cos",
+     "statement": "<b>15.</b> Найдите $\\dfrac{3\\cos\\alpha-4\\sin\\alpha}{2\\sin\\alpha-5\\cos\\alpha}$, если $\\operatorname{tg}\\alpha=3$.",
+     "answer_hash": "d5c534fde62beb89c745a59952c8efed8b7523cbd047e682782e4367de9ea3bf",
+     "bank": "7-169"
+    },
+    {
+     "id": "timdz18-16",
+     "task_number": 6,
+     "section": "Часть 6. Задание 6: тригонометрические уравнения",
+     "statement": "<b>16.</b> Решите уравнение $\\operatorname{tg}\\dfrac{\\pi x}{4}=-1$. В ответе запишите наибольший отрицательный корень.",
+     "answer_hash": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464",
+     "bank": "6-049"
+    },
+    {
+     "id": "timdz18-17",
+     "task_number": 6,
+     "section": "Часть 6. Задание 6: тригонометрические уравнения",
+     "statement": "<b>17.</b> Решите уравнение $\\sin\\dfrac{\\pi x}{3}=0{,}5$. В ответе запишите наименьший положительный корень.",
+     "answer_hash": "d2cbad71ff333de67d07ec676e352ab7f38248eb69c942950157220607c55e84",
+     "bank": "6-050"
+    },
+    {
+     "id": "timdz18-18",
+     "task_number": 6,
+     "section": "Часть 6. Задание 6: тригонометрические уравнения",
+     "statement": "<b>18.</b> Решите уравнение $\\cos\\dfrac{\\pi(x-7)}{3}=\\dfrac12$. В ответе запишите наибольший отрицательный корень.",
+     "answer_hash": "e5e0093f285a4fb94c3fcc2ad7fd04edd10d429ccda87a9aa5e4718efadf182e",
+     "bank": "6-051"
+    },
+    {
+     "id": "timdz18-19",
+     "task_number": 6,
+     "section": "Часть 6. Задание 6: тригонометрические уравнения",
+     "statement": "<b>19.</b> Решите уравнение $\\cos\\dfrac{\\pi(x+1)}{4}=\\dfrac{\\sqrt2}{2}$. В ответе запишите наименьший положительный корень.",
+     "answer_hash": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+    },
+    {
+     "id": "timdz18-20",
+     "task_number": 6,
+     "section": "Часть 6. Задание 6: тригонометрические уравнения",
+     "statement": "<b>20.</b> Решите уравнение $\\sin\\dfrac{\\pi(2x-3)}{6}=-0{,}5$. В ответе запишите наибольший отрицательный корень.",
+     "answer_hash": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464"
+    },
+    {
+     "id": "timdz18-21",
+     "task_number": 6,
+     "section": "Часть 6. Задание 6: тригонометрические уравнения",
+     "statement": "<b>21.</b> Решите уравнение $\\operatorname{tg}\\dfrac{\\pi(x+2)}{3}=\\sqrt3$. В ответе запишите наименьший положительный корень.",
+     "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
     }
    ]
   }
