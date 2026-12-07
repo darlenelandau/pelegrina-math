@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Корни без калькулятора — Pelegrina Math</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#eef2f9; --panel:#ffffff; --ink:#1b2333; --muted:#61708a;
+    --line:#d3dce9; --accent:#3d6ee0; --accent-soft:#e7eefc;
+    --good:#1f9d6b; --good-soft:#e3f5ec; --bad:#d94f5c; --bad-soft:#fbe6e8;
+    --warn:#b7791f; --warn-soft:#fdf3e1;
+    --wood:#8a5a32; --metal:#7c8799; --metal-dark:#4d5666;
+    --bag:#c99a5b; --bag-dark:#8d6431; --weight:#5b6577; --weight-top:#7d889b;
+    --shadow:0 1px 2px rgba(27,35,51,.06),0 8px 24px rgba(27,35,51,.07);
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f141d; --panel:#161d29; --ink:#e2e9f5; --muted:#93a1ba;
+      --line:#28313f; --accent:#6a94f5; --accent-soft:#1b2740;
+      --good:#48c690; --good-soft:#16281f; --bad:#f0707c; --bad-soft:#301a1d;
+      --warn:#e3b05a; --warn-soft:#2f2615;
+      --wood:#b98657; --metal:#8e99ab; --metal-dark:#c3cbd8;
+      --bag:#c99a5b; --bag-dark:#8d6431; --weight:#8a94a6; --weight-top:#a9b2c2;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .topbar{background:var(--panel);border-bottom:1px solid var(--line)}
+  .topbar .row{max-width:880px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .topbar .logo{font-family:var(--serif);font-weight:700;font-size:16px}
+  .topbar .right{font-size:13px;color:var(--muted);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topbar a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:880px;margin:0 auto;padding:22px 16px 48px}
+  h1{font-family:var(--serif);font-size:clamp(22px,3.6vw,30px);margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+  .levels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .lvl{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+  .lvl[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .lvl:disabled{opacity:.45;cursor:not-allowed}
+  .lvl .st{font-size:12px;color:var(--muted);font-weight:500}
+  .lvl.done .st{color:var(--good)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+  .task-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .task-head h2{font-size:17px;margin:0}
+  .counter{font-size:13px;color:var(--muted)}
+  .lead{margin:0 0 6px;color:var(--muted);font-size:14.5px}
+  .goal{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+  .bar{flex:1;height:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+  .streak{font-size:13px;color:var(--muted);white-space:nowrap}
+  .streak b{color:var(--warn)}
+  .q{font-family:var(--serif);font-size:clamp(24px,5vw,32px);text-align:center;margin:12px 0 4px;line-height:1.5}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .choices.three{grid-template-columns:1fr 1fr 1fr}
+  .choice{font:inherit;font-family:var(--serif);font-size:22px;text-align:center;padding:11px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer}
+  .choice:hover{border-color:var(--accent)}
+  .choice.right{border-color:var(--good);background:var(--good-soft)}
+  .choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .choice:disabled{cursor:default}
+  .r{white-space:nowrap}
+  .r>span{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+  .msg{margin-top:12px;padding:10px 14px;border-radius:11px;font-size:15px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:var(--good-soft);color:var(--good)}
+  .msg.bad{background:var(--bad-soft);color:var(--bad)}
+  .msg .m{font-family:var(--serif);font-size:17px}
+  button.b{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:9px;padding:7px 12px;cursor:pointer;background:var(--accent);color:#fff}
+  svg.line{width:100%;height:auto;display:block;margin-top:8px;user-select:none}
+  .seg{fill:transparent;cursor:pointer}
+  .seg:hover{fill:var(--accent-soft)}
+  .seg.right{fill:var(--good-soft)}
+  .seg.wrong{fill:var(--bad-soft)}
+  .axis{stroke:var(--ink);stroke-width:2}
+  .tick{stroke:var(--ink);stroke-width:2}
+  .tl{fill:var(--ink);font:600 15px var(--serif);text-anchor:middle}
+  .tl2{fill:var(--muted);font:12px var(--sans);text-anchor:middle;opacity:0;transition:opacity .3s}
+  svg.line.shown .tl2{opacity:1}
+  .rule{background:var(--bg);border-radius:11px;padding:10px 14px;font-size:14.5px;margin:0 0 10px;color:var(--ink)}
+  .final{text-align:center;padding:26px 18px}
+  .final .big{font-size:46px;line-height:1.1}
+  .code{display:inline-block;font:700 30px var(--serif);letter-spacing:6px;padding:10px 22px;border:2px dashed var(--accent);border-radius:14px;margin:12px 0;color:var(--accent)}
+  .small-note{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+  <div class="topbar"><div class="row">
+    <span class="logo">Pelegrina Math</span>
+    <span class="right"><span>Ученик: <b id="student-name">…</b></span><a href="index.html">← К заданиям</a><a href="#" id="logout">сменить</a></span>
+  </div></div>
+  <div class="wrap">
+    <h1>Корни без калькулятора</h1>
+    <p class="sub">Четыре уровня, только нажимать. Ошибся, вопрос вернётся в конце. Калькулятор не нужен, таблица квадратов в голове пригодится. В финале кодовое слово.</p>
+    <div class="levels" id="levels"></div>
+    <div id="stage"></div>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/stats.js"></script>
+  <script>
+  (function(){
+    var student = (typeof requireStudent==="function") ? requireStudent() : { id:null, name:"гость" };
+    document.getElementById("student-name").textContent = student.name + (student.admin ? " (админ)" : "");
+    document.getElementById("logout").addEventListener("click", function(e){ e.preventDefault(); localStorage.removeItem("student"); location.reload(); });
+
+    var CODE_WORD = "КВАДРАТ";
+    // √ с чертой: в строках пишем [x] вместо √x
+    function R(s){ return String(s).replace(/\[([^\]]+)\]/g, '<span class="r">√<span>$1</span></span>'); }
+
+    var L1 = [
+      {q:"[144]", a:"12", w:["72","14","22"], why:"12 · 12 = 144. Корень это не половина: 72 · 72 намного больше."},
+      {q:"[196]", a:"14", w:["98","16","13"], why:"14 · 14 = 196."},
+      {q:"[0,49]", a:"0,7", w:["0,07","7","0,245"], why:"0,7 · 0,7 = 0,49. Проверка возведением в квадрат: 0,07 · 0,07 = 0,0049, не подходит."},
+      {q:"[0,04]", a:"0,2", w:["0,02","0,4","2"], why:"0,2 · 0,2 = 0,04. А 0,02 · 0,02 = 0,0004."},
+      {q:"[1,21]", a:"1,1", w:["11","0,11","1,01"], why:"1,1 · 1,1 = 1,21."},
+      {q:"[0,0009]", a:"0,03", w:["0,3","0,003","0,09"], why:"0,03 · 0,03 = 0,0009: после запятой у квадрата вдвое больше знаков."},
+      {q:"[9/25]", a:"3/5", w:["9/5","3/25","4,5/12,5"], why:"Корень из числителя и из знаменателя: 3/5. Проверка: 3/5 · 3/5 = 9/25."},
+      {q:"[400]", a:"20", w:["200","40","2"], why:"20 · 20 = 400."},
+      {q:"−[81]", a:"−9", w:["9","не существует","±9"], why:"Минус стоит перед корнем: сначала √81 = 9, потом минус. Получается −9."},
+      {q:"[−81]", a:"не существует", w:["−9","9","±9"], why:"Ни одно число в квадрате не даёт отрицательное: и 9², и (−9)² равны 81. Значит √(−81) не существует."},
+      {q:"([7])²", a:"7", w:["49","14","[7]"], why:"√7 это число, которое в квадрате даёт 7. Значит (√7)² = 7."},
+      {q:"(3[2])²", a:"18", w:["6","12","36"], why:"Возводим в квадрат каждый множитель: 3² · (√2)² = 9 · 2 = 18."},
+      {q:"[2,25]", a:"1,5", w:["0,15","15","1,125"], why:"1,5 · 1,5 = 2,25."},
+      {q:"[1 9/16]", a:"5/4", w:["1 3/4","1 9/4","3/4"], why:"Переводим в неправильную дробь: 1 9/16 = 25/16, корень 5/4. Корень из целой части отдельно брать нельзя."}
+    ];
+    var L2 = [
+      {q:"x² = 49", a:"x = ±7", w:["x = 7","x = 24,5","нет корней"], why:"И 7², и (−7)² равны 49. Два корня: 7 и −7."},
+      {q:"x² = 0,36", a:"x = ±0,6", w:["x = 0,6","x = ±0,06","x = ±0,18"], why:"0,6² = 0,36 и (−0,6)² = 0,36."},
+      {q:"x² = 10", a:"x = ±[10]", w:["x = [10]","x = ±5","нет корней"], why:"Из 10 корень не извлекается нацело, так и оставляем: x = √10 или x = −√10."},
+      {q:"x² = −16", a:"нет корней", w:["x = −4","x = ±4","x = 4"], why:"Квадрат не бывает отрицательным, поэтому корней нет. (−4)² = 16, а не −16."},
+      {q:"x² = 0", a:"x = 0", w:["x = ±0","нет корней","x = ±1"], why:"Только 0² = 0. Корень один."},
+      {q:"x² + 7 = 32", a:"x = ±5", w:["x = 5","x = ±[39]","x = ±25"], why:"Сначала x² = 32 − 7 = 25, потом x = ±5."},
+      {q:"3x² = 48", a:"x = ±4", w:["x = ±16","x = 4","x = ±[45]"], why:"Делим на 3: x² = 16, x = ±4."},
+      {q:"(x − 1)² = 9", a:"x = 4 или x = −2", w:["x = 4","x = ±3","x = 10 или x = −8"], why:"Скобка равна 3 или −3. x − 1 = 3, x = 4; x − 1 = −3, x = −2."},
+      {q:"[x] = 6", a:"x = 36", w:["x = ±36","x = 3","x = ±6"], why:"Корень из какого числа равен 6? Из 36. Проверка: √36 = 6."},
+      {q:"[x] = −3", a:"нет корней", w:["x = 9","x = −9","x = ±9"], why:"Корень (со знаком √) никогда не бывает отрицательным, значит решений нет."},
+      {q:"[x] = 0,5", a:"x = 0,25", w:["x = 0,05","x = 2,5","x = 1"], why:"0,5² = 0,25. Проверка: √0,25 = 0,5."}
+    ];
+    // уровень 3: прямая + сравнения (генерируются)
+    var NONSQ = [2,3,5,7,8,10,13,15,17,19,22,27,30,35,40,45,50,55,60,63,70,75,80,90,99,105,110,119,130,140,150,170,190,200,220,230,250];
+    var CMP = [
+      {l:"7", r:"[50]", a:"<", why:"7 = √49, а √49 < √50."},
+      {l:"[30]", r:"5", a:">", why:"5 = √25, а √30 > √25."},
+      {l:"0,4", r:"[0,16]", a:"=", why:"0,4² = 0,16, значит √0,16 = 0,4."},
+      {l:"−[19]", r:"−[21]", a:">", why:"√19 < √21, а у отрицательных наоборот: −√19 > −√21 (оно ближе к нулю)."},
+      {l:"2[3]", r:"[11]", a:">", why:"2√3 = √(4·3) = √12, а √12 > √11."},
+      {l:"10", r:"[99]", a:">", why:"10 = √100 > √99."},
+      {l:"[0,9]", r:"0,3", a:">", why:"0,3 = √0,09, а 0,09 меньше 0,9. Ловушка: √0,9 это не 0,3!"},
+      {l:"3[2]", r:"2[3]", a:">", why:"3√2 = √18, 2√3 = √12. √18 > √12."}
+    ];
+    var L4 = [
+      {q:"[50]", a:"5[2]", w:["25[2]","2[5]","10[5]"], why:"50 = 25 · 2, √25 = 5. Получается 5√2."},
+      {q:"[12]", a:"2[3]", w:["3[2]","4[3]","6[2]"], why:"12 = 4 · 3, √4 = 2. Получается 2√3."},
+      {q:"[18]", a:"3[2]", w:["9[2]","2[3]","6[3]"], why:"18 = 9 · 2, √9 = 3."},
+      {q:"[48]", a:"4[3]", w:["16[3]","2[12]","6[8]"], why:"48 = 16 · 3, √16 = 4. 2√12 тоже верно, но не до конца: √12 ещё упрощается."},
+      {q:"[200]", a:"10[2]", w:["100[2]","20[10]","2[10]"], why:"200 = 100 · 2, √100 = 10."},
+      {q:"2[3] + 5[3]", a:"7[3]", w:["7[6]","10[3]","7"], why:"√3 как буква x: 2x + 5x = 7x. Значит 7√3."},
+      {q:"6[5] − [5]", a:"5[5]", w:["6","5","6[4]"], why:"Одиночный √5 это 1·√5: 6 − 1 = 5. Получается 5√5."},
+      {q:"[8] + [18]", a:"5[2]", w:["[26]","5[4]","13"], why:"√8 = 2√2, √18 = 3√2. Вместе 5√2. Складывать числа под корнем нельзя."},
+      {q:"[9 + 16]", a:"5", w:["7","25","[7]"], why:"Сначала под корнем: 9 + 16 = 25, √25 = 5. А 3 + 4 = 7 неверно: корень из суммы не равен сумме корней."},
+      {q:"[2] · [8]", a:"4", w:["[10]","16","2[2]"], why:"√2 · √8 = √16 = 4. При умножении корни можно объединить."},
+      {q:"[3] + [2]", a:"не упрощается", w:["[5]","[6]","5"], why:"Корни разные, это как x + y. Оставляем √3 + √2."}
+    ];
+
+    var SKEY = "roots_progress_" + (student.id || (student.name||"anon").toLowerCase());
+    function loadP(){ try{ return JSON.parse(localStorage.getItem(SKEY)||"{}"); }catch(e){ return {}; } }
+    function saveP(){ try{ localStorage.setItem(SKEY, JSON.stringify(P)); }catch(e){} }
+    var P = loadP(); P.done = P.done || {};
+
+    function sendLevel(level, title, summary){
+      if (student && student.admin) return;
+      var row = { student: student.name, student_id: student.id || "",
+        assignment_id: "trainer_roots", assignment_title: "Тренажёр «Корни без калькулятора»",
+        problem_id: "roots_level" + level, task_number: level,
+        answer: title + ": " + summary, correct: true, attempt: 1,
+        on_time: true, deadline: "", time: new Date().toISOString() };
+      try{ var b=JSON.parse(localStorage.getItem("attempts_backup")||"[]"); b.push(row); localStorage.setItem("attempts_backup", JSON.stringify(b)); }catch(e){}
+      if (!window.CONFIG || !CONFIG.endpoint) return;
+      var payload = JSON.stringify(row);
+      try{
+        if (navigator.sendBeacon) navigator.sendBeacon(CONFIG.endpoint, new Blob([payload],{type:"text/plain;charset=utf-8"}));
+        else fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:payload});
+      }catch(e){}
+    }
+    function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+    function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+    function setMsg(box, kind, html){ box.className = "msg show " + kind; box.innerHTML = html; }
+
+    function makeL3(){
+      var ns = shuffle(NONSQ.slice()).slice(0,5).map(function(n){ return {t:"line", n:n}; });
+      var cs = shuffle(CMP.slice()).slice(0,5).map(function(c){ return {t:"cmp", c:c}; });
+      return ns.concat(cs);
+    }
+    var LEVELS = [
+      { id:1, title:"Вычисли", take:9, lead:"Чему равно выражение? Проверяй себя: ответ в квадрате должен дать число под корнем.", make:function(){ return shuffle(L1.slice()).slice(0,9).map(function(x){return {t:"ch",x:x};}); } },
+      { id:2, title:"Корни уравнения", take:8, lead:"Выбери ответ. Помни: у x² = a бывает два корня, один или ни одного.", make:function(){ return shuffle(L2.slice()).slice(0,8).map(function(x){return {t:"ch",x:x};}); } },
+      { id:3, title:"Прикидка", take:10, lead:"", make:makeL3 },
+      { id:4, title:"Упрости", take:8, lead:"Вынеси множитель из-под корня или приведи подобные.", make:function(){ return shuffle(L4.slice()).slice(0,8).map(function(x){return {t:"ch",x:x};}); } }
+    ];
+    var NL = LEVELS.length, current = 1;
+    function unlocked(id){ return student.admin || id===1 || P.done[id-1]; }
+    function allDone(){ for (var i=1;i<=NL;i++) if(!P.done[i]) return false; return true; }
+    function renderLevels(){
+      var box = document.getElementById("levels"); box.innerHTML = "";
+      LEVELS.forEach(function(L){
+        var b = el("button","lvl" + (P.done[L.id] ? " done":""));
+        b.setAttribute("aria-pressed", String(current===L.id));
+        b.disabled = !unlocked(L.id);
+        b.innerHTML = L.id + ". " + L.title + ' <span class="st">' + (P.done[L.id] ? "✓ пройден" : (unlocked(L.id) ? "" : "🔒")) + "</span>";
+        b.addEventListener("click", function(){ current = L.id; start(); });
+        box.appendChild(b);
+      });
+      if (allDone()){
+        var f = el("button","lvl","🏁 Финиш");
+        f.setAttribute("aria-pressed", String(current===NL+1));
+        f.addEventListener("click", function(){ current = NL+1; start(); });
+        box.appendChild(f);
+      }
+    }
+    function start(){
+      renderLevels();
+      var st = document.getElementById("stage"); st.innerHTML = "";
+      if (current<=NL) quiz(st, LEVELS[current-1]); else finale(st);
+    }
+
+    function lineSvg(n, onPick){
+      var f = Math.floor(Math.sqrt(n));
+      var lo = Math.max(0, f-3), hi = lo+7;
+      var W = 560, x0 = 30, step = (W-2*x0)/(hi-lo);
+      var s = '<svg class="line" viewBox="0 0 '+W+' 92">';
+      for (var k=lo;k<hi;k++) s += '<rect class="seg" data-k="'+k+'" x="'+(x0+(k-lo)*step+2)+'" y="18" width="'+(step-4)+'" height="40" rx="8"></rect>';
+      s += '<line class="axis" x1="'+(x0-14)+'" y1="38" x2="'+(W-x0+14)+'" y2="38"></line>';
+      for (k=lo;k<=hi;k++){ var x=x0+(k-lo)*step;
+        s += '<line class="tick" x1="'+x+'" y1="30" x2="'+x+'" y2="46"></line><text class="tl" x="'+x+'" y="70">'+k+'</text><text class="tl2" x="'+x+'" y="86">'+(k*k)+'</text>'; }
+      s += '</svg>';
+      return s;
+    }
+
+    function quiz(root, L){
+      var queue = L.make(), total = queue.length, right = 0, errors = 0, streak = 0;
+      var card = el("div","card"); root.appendChild(card);
+      function head(lead){
+        return '<div class="task-head"><h2>' + L.title + '</h2><span class="counter">верно: <b>' + right + '</b> из ' + total + '</span></div>' +
+          '<div class="goal"><div class="bar"><i style="width:' + (100*right/total) + '%"></i></div><span class="streak">серия: <b>' + streak + '</b></span></div>' +
+          (lead ? '<p class="lead">' + lead + '</p>' : '');
+      }
+      function judge(ok, T, msg, why){
+        if (ok){
+          right++; streak++;
+          setMsg(msg,"ok", streak>=5 ? "🔥 Серия " + streak + "!" : streak>=3 ? "⚡ Серия " + streak + "!" : "Верно ✓");
+          setTimeout(next, 750);
+        } else {
+          errors++; streak = 0; queue.push(T);
+          setMsg(msg,"bad", '<span class="m">' + R(why) + '</span> Этот вопрос вернётся в конце.<div style="margin-top:8px"><button class="b" id="nx">Дальше →</button></div>');
+          msg.querySelector("#nx").onclick = next;
+        }
+      }
+      function task(){
+        var T = queue.shift(), over = false;
+        if (T.t==="ch"){
+          var X = T.x, opts = shuffle([X.a].concat(X.w));
+          card.innerHTML = head(L.lead) + '<div class="q">' + R(X.q) + (L.id===2 ? "" : " = ?") + '</div><div class="choices" id="ch"></div><div class="msg" id="msg"></div>';
+          var ch = card.querySelector("#ch"), msg = card.querySelector("#msg");
+          opts.forEach(function(o){
+            var b = el("button","choice", R(o));
+            b.onclick = function(){
+              if (over) return; over = true;
+              ch.querySelectorAll("button").forEach(function(x, i){ x.disabled = true; if (opts[i]===X.a) x.classList.add("right"); });
+              if (o!==X.a) b.classList.add("wrong");
+              judge(o===X.a, T, msg, X.why);
+            };
+            ch.appendChild(b);
+          });
+        } else if (T.t==="line"){
+          var n = T.n, f = Math.floor(Math.sqrt(n));
+          card.innerHTML = head("Нажми на отрезок между двумя соседними целыми числами, где лежит корень. Вспомни квадраты этих чисел.") +
+            '<div class="q">Где ' + R("["+n+"]") + '?</div>' + lineSvg(n) + '<div class="msg" id="msg"></div>';
+          var msg2 = card.querySelector("#msg");
+          card.querySelectorAll(".seg").forEach(function(sg){
+            sg.addEventListener("click", function(){
+              if (over) return; over = true;
+              card.querySelector("svg.line").classList.add("shown");
+              var k = +sg.getAttribute("data-k");
+              card.querySelector('.seg[data-k="'+f+'"]').classList.add("right");
+              if (k!==f) sg.classList.add("wrong");
+              judge(k===f, T, msg2, f+"² = "+(f*f)+", "+(f+1)+"² = "+((f+1)*(f+1))+". Число "+n+" между ними, значит ["+n+"] между "+f+" и "+(f+1)+".");
+            });
+          });
+        } else {
+          var C = T.c, signs = ["<","=",">"];
+          card.innerHTML = head("Сравни. Подсказка: внеси число под корень, 5 = √25.") +
+            '<div class="q">' + R(C.l) + ' &nbsp;?&nbsp; ' + R(C.r) + '</div><div class="choices three" id="ch"></div><div class="msg" id="msg"></div>';
+          var ch3 = card.querySelector("#ch"), msg3 = card.querySelector("#msg");
+          signs.forEach(function(sg){
+            var b = el("button","choice", sg);
+            b.onclick = function(){
+              if (over) return; over = true;
+              ch3.querySelectorAll("button").forEach(function(x, i){ x.disabled = true; if (signs[i]===C.a) x.classList.add("right"); });
+              if (sg!==C.a) b.classList.add("wrong");
+              judge(sg===C.a, T, msg3, C.why);
+            };
+            ch3.appendChild(b);
+          });
+        }
+      }
+      function next(){
+        if (queue.length) task();
+        else {
+          var first = !P.done[L.id];
+          P.done[L.id] = true; saveP();
+          if (first) sendLevel(L.id, L.title, "ошибок " + errors);
+          current = L.id + 1; start();
+        }
+      }
+      task();
+    }
+
+    function finale(root){
+      var card = el("div","card final");
+      card.innerHTML = '<div class="big">🏆</div><h2>Все четыре уровня пройдены!</h2><p>Вот кодовое слово. Впиши его в домашнем задании:</p>' +
+        '<div class="code">' + CODE_WORD + '</div><p class="small-note">Уровни можно проходить ещё: вопросы перемешиваются.</p>' +
+        '<a class="b" style="display:inline-block;text-decoration:none;margin-top:6px;padding:9px 16px;border-radius:9px;background:var(--accent);color:#fff;font-weight:600" href="index.html">← К заданиям</a>';
+      root.appendChild(card);
+    }
+    window.__roots = { P:P, LEVELS:LEVELS, start:start, setCur:function(c){current=c;} };
+    current = 1; while (current<=NL && P.done[current]) current++;
+    start();
+  })();
+  </script>
+</body>
+</html>
