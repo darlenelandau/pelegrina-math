@@ -14034,6 +14034,107 @@
       ]
     },
     {
+      "id": "grdz5",
+      "title": "ДЗ №5: блиц-турнир, формулы и тела вращения",
+      "students": [
+        "grisha"
+      ],
+      "kind": "homework",
+      "deadline": "2026-12-17T20:00:00+01:00",
+      "intro": "Сначала пройди тренажёр-блиц (задача 1): там теория по шагам. Потом решай задачи ниже, они идут от простых к сложным.",
+      "problems": [
+        {
+          "id": "grdz5-01",
+          "section": "Тренажёр «Блиц-турнир»",
+          "statement": "<b>1.</b> Пройди тренажёр <a href=\"trainer-blitz.html\"><b>«Блиц-турнир: буквы и формулы»</b></a>: сначала посмотри теорию, нажимая «Дальше», потом пройди три раунда. В конце появится кодовое слово, впиши его сюда. Раунд ★ по желанию.",
+          "answer_hash": "5f199947ddcdc129ae173af8e452f2d3b028c51a2cbe751bc22ac2f5c0b66409",
+          "section_note": "Начни с тренажёра: там по шагам объяснено, что такое переменная и формула, и блиц-задачи с буквами."
+        },
+        {
+          "id": "grdz5-02",
+          "section": "Тела вращения",
+          "statement": "<b>2.</b> Прямоугольник вращают вокруг его стороны (красный пунктир). Какое тело получится?<svg viewBox=\"0 0 170 175\" style=\"width:170px;max-width:100%;height:auto;display:block;margin:8px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"60\" y=\"40\" width=\"70\" height=\"110\" fill=\"#78bef0\" stroke=\"#2b3445\" stroke-width=\"2.2\"/><line x1=\"60\" y1=\"14\" x2=\"60\" y2=\"166\" stroke=\"#d94f5c\" stroke-width=\"2\" stroke-dasharray=\"7 5\"/><path d=\"M 38 22 A 22 7 0 1 0 82 22\" fill=\"none\" stroke=\"#d94f5c\" stroke-width=\"2\"/><polygon points=\"82,22 74,16 76,26\" fill=\"#d94f5c\"/></svg>",
+          "answer_hash": "1ff2ee493fe700cb0d5d63e581021f30829b7c2a26e68c50ab9bb8119446c66a",
+          "section_note": "Фигуру крутят вокруг оси (красный пунктир), и она «заметает» объёмное тело. Ответ напиши одним словом."
+        },
+        {
+          "id": "grdz5-03",
+          "section": "Тела вращения",
+          "statement": "<b>3.</b> Прямоугольный треугольник вращают вокруг стороны (красный пунктир). Какое тело получится?<svg viewBox=\"0 0 170 175\" style=\"width:170px;max-width:100%;height:auto;display:block;margin:8px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"60,40 60,150 130,150\" fill=\"#f6b45a\" stroke=\"#2b3445\" stroke-width=\"2.2\"/><line x1=\"60\" y1=\"14\" x2=\"60\" y2=\"166\" stroke=\"#d94f5c\" stroke-width=\"2\" stroke-dasharray=\"7 5\"/><path d=\"M 38 22 A 22 7 0 1 0 82 22\" fill=\"none\" stroke=\"#d94f5c\" stroke-width=\"2\"/><polygon points=\"82,22 74,16 76,26\" fill=\"#d94f5c\"/></svg>",
+          "answer_hash": "1f474ae6d8947a7bde15620de8828c652f85acfa8d4319c26f74bb5f9dd9ce3b"
+        },
+        {
+          "id": "grdz5-04",
+          "section": "Тела вращения",
+          "statement": "<b>4.</b> Полукруг вращают вокруг прямой стороны (красный пунктир). Какое тело получится?<svg viewBox=\"0 0 170 175\" style=\"width:170px;max-width:100%;height:auto;display:block;margin:8px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M 60 40 A 55 55 0 0 1 60 150 Z\" fill=\"#82cd96\" stroke=\"#2b3445\" stroke-width=\"2.2\"/><line x1=\"60\" y1=\"14\" x2=\"60\" y2=\"166\" stroke=\"#d94f5c\" stroke-width=\"2\" stroke-dasharray=\"7 5\"/><path d=\"M 38 22 A 22 7 0 1 0 82 22\" fill=\"none\" stroke=\"#d94f5c\" stroke-width=\"2\"/><polygon points=\"82,22 74,16 76,26\" fill=\"#d94f5c\"/></svg>",
+          "answer_hash": "70986eb703d74a81ba6f1caecf97450e4cbc6d9ef5664a4b06982353c1ed87c7"
+        },
+        {
+          "id": "grdz5-05",
+          "section": "Подставь числа в формулу",
+          "statement": "<b>5.</b> Периметр прямоугольника: <span style=\"font:italic 700 17px Georgia,serif;background:#e7eefc;border-radius:7px;padding:1px 8px\">P = 2 · (a + b)</span>. Найди P при <i>a</i> = 8, <i>b</i> = 2.",
+          "answer_hash": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b",
+          "section_note": "Вместо букв ставим числа. Сначала считаем в скобках, потом умножаем."
+        },
+        {
+          "id": "grdz5-06",
+          "section": "Подставь числа в формулу",
+          "statement": "<b>6.</b> Объём коробки: <span style=\"font:italic 700 17px Georgia,serif;background:#e7eefc;border-radius:7px;padding:1px 8px\">V = a · b · c</span>. Найди V при <i>a</i> = 7, <i>b</i> = 3, <i>c</i> = 2.<svg viewBox=\"0 0 311 161\" style=\"width:311px;max-width:100%;height:auto;display:block;margin:8px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"26.0,135.5 236.0,135.5 236.0,75.5 26.0,75.5\" fill=\"#f6b45a\"/><polygon points=\"26.0,75.5 236.0,75.5 285.5,26.0 75.5,26.0\" fill=\"#78bef0\"/><polygon points=\"236.0,135.5 285.5,86.0 285.5,26.0 236.0,75.5\" fill=\"#82cd96\"/><polygon points=\"26.0,135.5 236.0,135.5 236.0,75.5 26.0,75.5\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><polygon points=\"26.0,75.5 236.0,75.5 285.5,26.0 75.5,26.0\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><polygon points=\"236.0,135.5 285.5,86.0 285.5,26.0 236.0,75.5\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><text x=\"131.0\" y=\"150.5\" font-family=\"system-ui,sans-serif\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1b2333\">7</text><text x=\"12.0\" y=\"105.5\" font-family=\"system-ui,sans-serif\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1b2333\">2</text><text x=\"274.8\" y=\"120.8\" font-family=\"system-ui,sans-serif\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1b2333\">3</text></svg>",
+          "answer_hash": "73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049"
+        },
+        {
+          "id": "grdz5-07",
+          "section": "Подставь числа в формулу",
+          "statement": "<b>7.</b> Куб с ребром <i>a</i> = 4. Найди его объём <span style=\"font:italic 700 17px Georgia,serif;background:#e7eefc;border-radius:7px;padding:1px 8px\">V = a · a · a</span> и площадь поверхности <span style=\"font:italic 700 17px Georgia,serif;background:#e7eefc;border-radius:7px;padding:1px 8px\">S = 6 · a · a</span><svg viewBox=\"0 0 176 176\" style=\"width:176px;max-width:100%;height:auto;display:block;margin:8px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"26.0,150.0 106.0,150.0 106.0,70.0 26.0,70.0\" fill=\"#f6b45a\"/><polygon points=\"26.0,70.0 106.0,70.0 150.0,26.0 70.0,26.0\" fill=\"#78bef0\"/><polygon points=\"106.0,150.0 150.0,106.0 150.0,26.0 106.0,70.0\" fill=\"#82cd96\"/><polygon points=\"26.0,150.0 106.0,150.0 106.0,70.0 26.0,70.0\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><polygon points=\"26.0,70.0 106.0,70.0 150.0,26.0 70.0,26.0\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><polygon points=\"106.0,150.0 150.0,106.0 150.0,26.0 106.0,70.0\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/></svg>",
+          "fields": [
+            {
+              "label": "V",
+              "answer_hash": "a68b412c4282555f15546cf6e1fc42893b7e07f271557ceb021821098dd66c1b"
+            },
+            {
+              "label": "S",
+              "answer_hash": "7b1a278f5abe8e9da907fc9c29dfd432d60dc76e17b0fabab659d2a508bc65c4"
+            }
+          ]
+        },
+        {
+          "id": "grdz5-08",
+          "section": "Подставь числа в формулу",
+          "statement": "<b>8.</b> Площадь поверхности коробки: <span style=\"font:italic 700 17px Georgia,serif;background:#e7eefc;border-radius:7px;padding:1px 8px\">S = 2 · (a · b + a · c + b · c)</span>. Найди её при <i>a</i> = 4, <i>b</i> = 3, <i>c</i> = 1. Сначала посчитай каждое произведение.<svg viewBox=\"0 0 232 136\" style=\"width:232px;max-width:100%;height:auto;display:block;margin:8px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"26.0,110.8 154.0,110.8 154.0,78.8 26.0,78.8\" fill=\"#f6b45a\"/><polygon points=\"26.0,78.8 154.0,78.8 206.8,26.0 78.8,26.0\" fill=\"#78bef0\"/><polygon points=\"154.0,110.8 206.8,58.0 206.8,26.0 154.0,78.8\" fill=\"#82cd96\"/><polygon points=\"26.0,110.8 154.0,110.8 154.0,78.8 26.0,78.8\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><polygon points=\"26.0,78.8 154.0,78.8 206.8,26.0 78.8,26.0\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><polygon points=\"154.0,110.8 206.8,58.0 206.8,26.0 154.0,78.8\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><text x=\"90.0\" y=\"125.8\" font-family=\"system-ui,sans-serif\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1b2333\">4</text><text x=\"12.0\" y=\"94.8\" font-family=\"system-ui,sans-serif\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1b2333\">1</text><text x=\"194.4\" y=\"94.4\" font-family=\"system-ui,sans-serif\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1b2333\">3</text></svg>",
+          "fields": [
+            {
+              "label": "a · b",
+              "answer_hash": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918"
+            },
+            {
+              "label": "a · c",
+              "answer_hash": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+            },
+            {
+              "label": "b · c",
+              "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+            },
+            {
+              "label": "S",
+              "answer_hash": "aea92132c4cbeb263e6ac2bf6c183b5d81737f179f21efdc5863739672f0f470"
+            }
+          ]
+        },
+        {
+          "id": "grdz5-09",
+          "section": "Задачи",
+          "statement": "<b>9.</b> Сколько кубиков со стороной 1 см поместится в коробку длиной 5 см, шириной 4 см и высотой 3 см?",
+          "answer_hash": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9"
+        },
+        {
+          "id": "grdz5-10",
+          "section": "Задачи",
+          "statement": "<b>10.</b> ★ Для подарка склеили коробку <b>без крышки</b>: длина 5 см, ширина 4 см, высота 2 см. Сколько квадратных сантиметров картона ушло?<svg viewBox=\"0 0 268 178\" style=\"width:268px;max-width:100%;height:auto;display:block;margin:8px 0;background:#fff;border-radius:6px\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"26.0,152.0 176.0,152.0 176.0,92.0 26.0,92.0\" fill=\"#f6b45a\"/><polygon points=\"26.0,92.0 176.0,92.0 242.0,26.0 92.0,26.0\" fill=\"#78bef0\"/><polygon points=\"176.0,152.0 242.0,86.0 242.0,26.0 176.0,92.0\" fill=\"#82cd96\"/><polygon points=\"26.0,152.0 176.0,152.0 176.0,92.0 26.0,92.0\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><polygon points=\"26.0,92.0 176.0,92.0 242.0,26.0 92.0,26.0\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><polygon points=\"176.0,152.0 242.0,86.0 242.0,26.0 176.0,92.0\" fill=\"none\" stroke=\"#2b3445\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><text x=\"101.0\" y=\"167.0\" font-family=\"system-ui,sans-serif\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1b2333\">5</text><text x=\"12.0\" y=\"122.0\" font-family=\"system-ui,sans-serif\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1b2333\">2</text><text x=\"223.0\" y=\"129.0\" font-family=\"system-ui,sans-serif\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" dominant-baseline=\"central\" fill=\"#1b2333\">4</text></svg>",
+          "answer_hash": "7688b6ef52555962d008fff894223582c484517cea7da49ee67800adc7fc8866"
+        }
+      ]
+    },
+    {
       "id": "timdz13",
       "title": "ДЗ №13 — задание 17 письменно, трапеция и углы в окружности",
       "students": [

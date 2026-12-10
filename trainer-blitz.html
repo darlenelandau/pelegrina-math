@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Блиц-турнир: буквы и формулы — Pelegrina Math</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#eef2f9; --panel:#ffffff; --ink:#1b2333; --muted:#61708a;
+    --line:#d3dce9; --accent:#3d6ee0; --accent-soft:#e7eefc;
+    --good:#1f9d6b; --good-soft:#e3f5ec; --bad:#d94f5c; --bad-soft:#fbe6e8;
+    --warn:#b7791f; --warn-soft:#fdf3e1;
+    --shadow:0 1px 2px rgba(27,35,51,.06),0 8px 24px rgba(27,35,51,.07);
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f141d; --panel:#161d29; --ink:#e2e9f5; --muted:#93a1ba;
+      --line:#28313f; --accent:#6a94f5; --accent-soft:#1b2740;
+      --good:#48c690; --good-soft:#16281f; --bad:#f0707c; --bad-soft:#301a1d;
+      --warn:#e3b05a; --warn-soft:#2f2615;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .topbar{background:var(--panel);border-bottom:1px solid var(--line)}
+  .topbar .row{max-width:880px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .topbar .logo{font-family:var(--serif);font-weight:700;font-size:16px}
+  .topbar .right{font-size:13px;color:var(--muted);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topbar a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:880px;margin:0 auto;padding:22px 16px 48px}
+  h1{font-family:var(--serif);font-size:clamp(22px,3.6vw,30px);margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+
+  .levels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .lvl{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    border-radius:11px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+  .lvl[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .lvl:disabled{opacity:.45;cursor:not-allowed}
+  .lvl .st{font-size:12px;color:var(--muted);font-weight:500}
+  .lvl.done .st{color:var(--good)}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+  .card + .card{margin-top:14px}
+  .task-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .task-head h2{font-size:17px;margin:0}
+  .counter{font-size:13px;color:var(--muted)}
+  .lead{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+
+    .msg{margin-top:12px;padding:10px 14px;border-radius:11px;font-size:15px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:var(--good-soft);color:var(--good)}
+  .msg.bad{background:var(--bad-soft);color:var(--bad)}
+  .msg.warn{background:var(--warn-soft);color:var(--warn)}
+  .msg.info{background:var(--accent-soft);color:var(--ink)}
+  .msg b{color:inherit}
+
+  .small-note{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+
+  .final{text-align:center;padding:26px 18px}
+  .final .big{font-size:46px;line-height:1.1}
+  .code{display:inline-block;font:700 30px var(--serif);letter-spacing:6px;padding:10px 22px;border:2px dashed var(--accent);border-radius:14px;margin:12px 0;color:var(--accent)}
+  .rules{margin-top:14px;font-size:14px;color:var(--muted)}
+  .rules b{color:var(--ink)}
+  button.b{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:9px;padding:8px 14px;cursor:pointer;background:var(--accent);color:#fff}
+  button.b.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+  button.b.good{background:var(--good)}
+  button.b:disabled{opacity:.4;cursor:not-allowed}
+
+  details.th{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:14px}
+  details.th > summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:16px;list-style:none}
+  details.th > summary::before{content:"▸ ";color:var(--accent)}
+  details.th[open] > summary::before{content:"▾ "}
+  .th-body{padding:0 18px 18px}
+  .demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+  @media (max-width:640px){.demo-grid{grid-template-columns:1fr}}
+  .step-text{font-size:15.5px;min-height:96px}
+  .step-text .big{font-size:20px;font-weight:700;font-family:var(--serif);margin-top:6px}
+  .step-nav{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .step-nav .cnt{font-size:13px;color:var(--muted)}
+
+  svg.boxpic{width:100%;height:auto;display:block;max-width:300px;margin:6px auto}
+  .ed{stroke:#2b3445;stroke-width:2.2;stroke-linejoin:round;fill:none}
+  .dim{font:italic 700 19px Georgia,serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+  .q{font-size:17px;margin:4px 0 10px}
+  .q i, .v{font-family:Georgia,serif;font-style:italic;font-weight:700}
+  .formula{display:inline-block;font:italic 700 19px Georgia,serif;background:var(--accent-soft);border-radius:9px;padding:4px 12px;margin:2px 0}
+  .ans-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:12px;font-size:17px}
+  .expr{width:min(320px,100%);font:italic 600 20px Georgia,serif;text-align:center;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+  .expr.num{width:110px;font-style:normal}
+  .pad{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+  .pad button{font:inherit;font-size:18px;min-width:44px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+  .pad button.l{font-family:Georgia,serif;font-style:italic;font-weight:700;background:var(--accent-soft)}
+  .preview{text-align:center;color:var(--muted);font-size:14px;min-height:20px;margin-top:6px}
+  .preview b{font:italic 700 17px Georgia,serif;color:var(--ink)}
+  .clock{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted)}
+  .stars{font-size:28px;letter-spacing:4px}
+  .rules ul{margin:6px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="row">
+      <span class="logo">Pelegrina Math</span>
+      <span class="right">
+        <span>Ученик: <b id="student-name">…</b></span>
+        <a href="index.html">← К заданиям</a>
+        <a href="#" id="logout">сменить</a>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h1>Блиц-турнир: буквы и формулы</h1>
+    <p class="sub">Сначала посмотри теорию, нажимая «Дальше». Потом проходи раунды.</p>
+
+    <details class="th" open id="th1">
+      <summary>Теория: что такое переменная и формула</summary>
+      <div class="th-body"><div class="demo-grid"><div id="d1pic"></div><div><div class="step-text" id="d1txt"></div>
+        <div class="step-nav"><button class="b ghost" id="d1prev">← Назад</button><button class="b" id="d1next">Дальше →</button><span class="cnt" id="d1cnt"></span></div></div></div></div>
+    </details>
+
+    <div class="levels" id="levels"></div>
+    <div id="stage"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/stats.js"></script>
+  <script>
+  (function(){
+    var student = (typeof requireStudent==="function") ? requireStudent() : { id:null, name:"гость" };
+    document.getElementById("student-name").textContent = student.name + (student.admin ? " (админ)" : "");
+    document.getElementById("logout").addEventListener("click", function(e){
+      e.preventDefault(); localStorage.removeItem("student"); location.reload();
+    });
+
+    var CODE_WORD = "ФОРМУЛА";
+    var SKEY = "blitz_progress_" + (student.id || (student.name||"anon").toLowerCase());
+    function loadP(){ try{ return JSON.parse(localStorage.getItem(SKEY)||"{}"); }catch(e){ return {}; } }
+    function saveP(){ try{ localStorage.setItem(SKEY, JSON.stringify(P)); }catch(e){} }
+    var P = loadP(); P.done = P.done || {}; P.idx = P.idx || {}; P.err = P.err || {};
+
+    function sendLevel(level, title, summary){
+      if (student && student.admin) return;
+      var row = {
+        student: student.name, student_id: student.id || "",
+        assignment_id: "trainer_blitz", assignment_title: "Тренажёр «Блиц-турнир: буквы и формулы»",
+        problem_id: "blitz_level" + level, task_number: level,
+        answer: title + ": " + summary, correct: true, attempt: 1,
+        on_time: true, deadline: "", time: new Date().toISOString()
+      };
+      try{ var b=JSON.parse(localStorage.getItem("attempts_backup")||"[]"); b.push(row); localStorage.setItem("attempts_backup", JSON.stringify(b)); }catch(e){}
+      if (!window.CONFIG || !CONFIG.endpoint) return;
+      var payload = JSON.stringify(row);
+      try{
+        if (navigator.sendBeacon) navigator.sendBeacon(CONFIG.endpoint, new Blob([payload],{type:"text/plain;charset=utf-8"}));
+        else fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:payload});
+      }catch(e){}
+    }
+
+    function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+    function setMsg(box, kind, html){ box.className = "msg show " + kind; box.innerHTML = html; }
+
+    // ----- коробка с буквами на рёбрах -----
+    function boxSVG(a, b, c, la, lb, lc, cube){
+      var s = 34, k = s*0.55, pad = 28;
+      var W = a*s + b*k + pad*2, H = c*s + b*k + pad*2, ox = pad, oy = pad + b*k + c*s;
+      function P_(x,y,z){ return [ox + x*s + z*k, oy - y*s - z*k]; }
+      function pts(L){ return L.map(function(p){ return p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" "); }
+      var F = [[P_(0,0,0),P_(a,0,0),P_(a,c,0),P_(0,c,0)],[P_(0,c,0),P_(a,c,0),P_(a,c,b),P_(0,c,b)],[P_(a,0,0),P_(a,0,b),P_(a,c,b),P_(a,c,0)]];
+      var fills = ["#f6b45a","#78bef0","#82cd96"], g = [];
+      F.forEach(function(f,i){ g.push('<polygon points="'+pts(f)+'" fill="'+fills[i]+'"/>'); });
+      F.forEach(function(f){ g.push('<polygon points="'+pts(f)+'" class="ed"/>'); });
+      var A = P_(a/2,0,0), C = P_(0,c/2,0), B = P_(a,0,b/2);
+      if (la) g.push('<text class="dim" x="'+A[0]+'" y="'+(A[1]+16)+'">'+la+'</text>');
+      if (lc) g.push('<text class="dim" x="'+(C[0]-14)+'" y="'+C[1]+'">'+lc+'</text>');
+      if (lb) g.push('<text class="dim" x="'+(B[0]+14)+'" y="'+(B[1]+10)+'">'+lb+'</text>');
+      return '<svg class="boxpic" style="max-width:'+Math.round(W*1.3)+'px" viewBox="0 0 '+W.toFixed(0)+' '+H.toFixed(0)+'" xmlns="http://www.w3.org/2000/svg">'+g.join("")+'</svg>';
+    }
+    function rectSVG(la, lb){
+      var W = 220, H = 130;
+      return '<svg class="boxpic" style="max-width:240px" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="18" width="160" height="80" fill="#f6b45a"/><rect x="30" y="18" width="160" height="80" class="ed"/>' +
+        '<text class="dim" x="110" y="116">'+la+'</text><text class="dim" x="16" y="58">'+lb+'</text></svg>';
+    }
+
+    // ----- чтение выражения ученика -----
+    var CYR = { "а":"a","в":"b","с":"c","к":"k","м":"m","п":"n","н":"n","о":"o","р":"p","х":"x" };
+    function normExpr(s){
+      s = String(s||"").toLowerCase().replace(/\s+/g,"");
+      s = s.replace(/[авскмпнорх]/g, function(ch){ return CYR[ch]; });
+      s = s.replace(/[×·•∙*x]/g,"*").replace(/[:÷\/]/g,"/").replace(/[−–—]/g,"-").replace(/,/g,".");
+      s = s.replace(/([a-z0-9])²/g,"$1*$1").replace(/([a-z0-9])³/g,"$1*$1*$1");
+      return s;
+    }
+    function compile(raw, vars){
+      var s = normExpr(raw);
+      if (!s) return { err:"empty" };
+      if (!/^[0-9a-z.+\-*/()]+$/.test(s)) return { err:"chars" };
+      var letters = s.match(/[a-z]/g) || [];
+      for (var i=0;i<letters.length;i++) if (vars.indexOf(letters[i]) < 0) return { err:"letter", letter:letters[i] };
+      // умножение без знака: 2a, ab, a(…), )(, )a, 2(
+      var js = s.replace(/([0-9a-z)])(?=[a-z(])/g, "$1*").replace(/([a-z)])(?=[0-9])/g, "$1*");
+      try{ var f = new Function(vars.join(","), '"use strict";return (' + js + ");"); f.apply(null, vars.map(function(){ return 3; })); return { f:f, s:s }; }
+      catch(e){ return { err:"syntax" }; }
+    }
+    function sameFormula(f, g, vars){
+      for (var t=0;t<8;t++){
+        var vals = vars.map(function(){ return 6 + Math.floor(Math.random()*40); });
+        var x = f.apply(null, vals), y = g.apply(null, vals);
+        if (!isFinite(x) || Math.abs(x - y) > 1e-6 * Math.max(1, Math.abs(y))) return false;
+      }
+      return true;
+    }
+    function pretty(s){
+      return String(s).replace(/\*/g," · ").replace(/\//g," : ").replace(/\+/g," + ").replace(/-/g," − ").replace(/([a-z])/g,"<i>$1</i>");
+    }
+
+    // ----- теория по шагам -----
+    function stepper(pfx, steps){
+      var i = 0;
+      function show(){
+        document.getElementById(pfx+"pic").innerHTML = steps[i].pic;
+        document.getElementById(pfx+"txt").innerHTML = steps[i].text;
+        document.getElementById(pfx+"cnt").textContent = (i+1) + " из " + steps.length;
+        document.getElementById(pfx+"prev").disabled = i===0;
+        document.getElementById(pfx+"next").disabled = i===steps.length-1;
+      }
+      document.getElementById(pfx+"prev").onclick = function(){ if (i>0){ i--; show(); } };
+      document.getElementById(pfx+"next").onclick = function(){ if (i<steps.length-1){ i++; show(); } };
+      show();
+    }
+    var big = function(t){ return "<div class='big'>" + t + "</div>"; };
+    var cardPic = function(t){ return '<div style="font:italic 700 34px Georgia,serif;text-align:center;padding:30px 0">' + t + "</div>"; };
+    stepper("d1", [
+      { pic: cardPic("5 · 3 = 15"),
+        text: "Тетрадь стоит 5 евро. Сколько стоят 3 тетради? Это легко:" + big("5 · 3 = 15 евро") },
+      { pic: cardPic("<i>a</i> · 3"),
+        text: "А если мы <b>не знаем</b>, сколько стоит тетрадь? Обозначим цену буквой <i class='v'>a</i>. Тогда 3 тетради стоят" + big("<i>a</i> · 3") + "Это и есть ответ: <b>выражение с буквой</b>." },
+      { pic: cardPic("<i>a</i> = 5 → 15<br><i>a</i> = 10 → 30"),
+        text: "Буква, вместо которой можно поставить любое число, называется <b>переменная</b>. Подставим <i class='v'>a</i> = 5, получим 15. Подставим <i class='v'>a</i> = 10, получим 30." },
+      { pic: cardPic("(<i>a</i> + <i>b</i>) : 2"),
+        text: "Букв может быть несколько. У Пети <i class='v'>a</i> евро, у Коли <i class='v'>b</i> евро. Деньги сложили и поделили поровну на двоих:" + big("(<i>a</i> + <i>b</i>) : 2") + "Скобки показывают, что сначала складываем." },
+      { pic: rectSVG("a","b"),
+        text: "<b>Формула</b> это правило, записанное буквами. Площадь прямоугольника: длину умножить на ширину." + big("S = <i>a</i> · <i>b</i>") + "Подходит для <b>любого</b> прямоугольника." },
+      { pic: boxSVG(3,2,2,"a","b","c"),
+        text: "Объём коробки: сколько кубиков в слое (<i class='v'>a</i> · <i class='v'>b</i>) умножить на число слоёв (<i class='v'>c</i>)." + big("V = <i>a</i> · <i>b</i> · <i>c</i>") },
+      { pic: boxSVG(3,2,2,"a","b","c"),
+        text: "Площадь поверхности коробки: перед <i class='v'>a</i> · <i class='v'>c</i>, верх <i class='v'>a</i> · <i class='v'>b</i>, бок <i class='v'>b</i> · <i class='v'>c</i>, и каждая грань два раза." + big("S = 2 · (<i>a</i> · <i>b</i> + <i>a</i> · <i>c</i> + <i>b</i> · <i>c</i>)") },
+      { pic: cardPic("2 · <i>a</i> = 2<i>a</i>"),
+        text: "Как вводить ответ: буквы <b>a, b, c, n</b> можно нажимать кнопками под окошком. Умножение: <b>·</b> или <b>*</b>, деление: <b>:</b>. Знак умножения перед буквой можно не писать: <i class='v'>2a</i> это 2 · <i class='v'>a</i>." }
+    ]);
+
+    // ----- раунды -----
+    // num: ответ числом ; f: правильное выражение (латиницей), vars: какие буквы есть, why: подсказка
+    var LEVELS = [
+      { id:1, title:"Подставь число", tasks:[
+        { q:"Тетрадь стоит <i>a</i> евро. Сколько стоят 4 тетради? <span class='formula'><i>a</i> · 4</span><br>Посчитай при <i>a</i> = 6.", num:24, why:"Вместо буквы <i>a</i> поставь 6: 6 · 4." },
+        { q:"Было <i>a</i> конфет, съели 3. Осталось <span class='formula'><i>a</i> − 3</span><br>Посчитай при <i>a</i> = 20.", num:17, why:"Поставь вместо <i>a</i> число 20: 20 − 3." },
+        { q:"Площадь прямоугольника <span class='formula'>S = <i>a</i> · <i>b</i></span><br>Найди S при <i>a</i> = 7, <i>b</i> = 4.", pic:rectSVG("a = 7","b = 4"), num:28, why:"7 · 4." },
+        { q:"Периметр прямоугольника <span class='formula'>P = 2 · (<i>a</i> + <i>b</i>)</span><br>Найди P при <i>a</i> = 5, <i>b</i> = 3.", num:16, why:"Сначала скобки: 5 + 3 = 8. Потом 2 · 8." },
+        { q:"Объём коробки <span class='formula'>V = <i>a</i> · <i>b</i> · <i>c</i></span><br>Найди V при <i>a</i> = 5, <i>b</i> = 2, <i>c</i> = 3.", pic:boxSVG(5,2,3,"5","2","3"), num:30, why:"5 · 2 = 10, потом 10 · 3." }
+      ]},
+      { id:2, title:"Блиц: запиши выражение", tasks:[
+        { q:"В коробке было <i>a</i> конфет. Съели <i>b</i> конфет. Сколько конфет осталось?", vars:["a","b"], f:"a-b", why:"Было <i>a</i>, убрали <i>b</i>. Нужно вычесть." },
+        { q:"У Гриши <i>n</i> машинок, а у Антона в 3 раза больше. Сколько машинок у Антона?", vars:["n"], f:"3*n", why:"«В 3 раза больше» значит умножить на 3." },
+        { q:"Шоколадка стоит <i>a</i> евро. Сколько стоят 5 таких шоколадок?", vars:["a"], f:"5*a", why:"5 раз по <i>a</i>: умножить." },
+        { q:"<i>a</i> яблок разложили поровну в 4 пакета. Сколько яблок в одном пакете?", vars:["a"], f:"a/4", why:"«Поровну» значит разделить: <i>a</i> разделить на 4." },
+        { q:"Когда Валера раскрасил <i>b</i> картинок, нераскрашенных осталось <i>c</i>. Сколько всего картинок в книжке?", vars:["b","c"], f:"b+c", why:"Все картинки это раскрашенные и нераскрашенные вместе." },
+        { q:"У Пети <i>a</i> евро, у Коли <i>b</i> евро. На все деньги они купили 2 одинаковых альбома. Сколько стоит один альбом?", vars:["a","b"], f:"(a+b)/2", why:"Сначала сложи все деньги (в скобках), потом раздели на 2 альбома." },
+        { q:"Купили <i>a</i> цветов. 5 цветов завяли, а из остальных сделали 7 одинаковых букетов. Сколько цветов в одном букете?", vars:["a"], f:"(a-5)/7", why:"Сначала узнай, сколько цветов осталось: <i>a</i> − 5 (в скобках). Потом раздели на 7 букетов." },
+        { q:"У Ильи <i>c</i> монет по 2 евро. Он заплатил за мороженое <i>a</i> евро. Сколько денег у него осталось?", vars:["a","c"], f:"2*c-a", why:"Сначала узнай, сколько у Ильи денег: <i>c</i> монет по 2 евро. Потом вычти <i>a</i>." }
+      ]},
+      { id:3, title:"Формулы фигур и коробок", tasks:[
+        { q:"Прямоугольник со сторонами <i>a</i> и <i>b</i>. Запиши формулу его <b>площади</b>.", pic:rectSVG("a","b"), vars:["a","b"], f:"a*b", why:"Площадь: длину умножить на ширину." },
+        { q:"Запиши формулу <b>периметра</b> этого прямоугольника (длина всех сторон вместе).", pic:rectSVG("a","b"), vars:["a","b"], f:"2*(a+b)", why:"У прямоугольника 4 стороны: <i>a</i>, <i>b</i>, <i>a</i> и <i>b</i>. Сложи их все." },
+        { q:"Куб с ребром <i>a</i>. Запиши, чему равна площадь <b>одной грани</b>.", pic:boxSVG(2,2,2,"a","a","a"), vars:["a"], f:"a*a", why:"Грань куба это квадрат со сторонами <i>a</i> и <i>a</i>." },
+        { q:"Коробка с размерами <i>a</i>, <i>b</i>, <i>c</i>. Запиши формулу её <b>объёма</b>.", pic:boxSVG(3,2,2,"a","b","c"), vars:["a","b","c"], f:"a*b*c", why:"В слое <i>a</i> · <i>b</i> кубиков, слоёв <i>c</i>." },
+        { q:"Куб с ребром <i>a</i>. Запиши формулу его <b>объёма</b>.", pic:boxSVG(2,2,2,"a","a","a"), vars:["a"], f:"a*a*a", why:"У куба все размеры равны <i>a</i>: <i>a</i> · <i>a</i> · <i>a</i>." },
+        { q:"Куб с ребром <i>a</i>. Запиши формулу его <b>площади поверхности</b>.", pic:boxSVG(2,2,2,"a","a","a"), vars:["a"], f:"6*a*a", why:"Одна грань <i>a</i> · <i>a</i>, а граней у куба 6." }
+      ]},
+      { id:4, title:"★ Хитрые коробки", tasks:[
+        { q:"Коробка <i>a</i> × <i>b</i> × <i>c</i>. Запиши формулу её <b>площади поверхности</b>.", pic:boxSVG(3,2,2,"a","b","c"), vars:["a","b","c"], f:"2*(a*b+a*c+b*c)", why:"Перед <i>a</i> · <i>c</i>, верх <i>a</i> · <i>b</i>, бок <i>b</i> · <i>c</i>, и каждой грани по две." },
+        { q:"Коробку <i>a</i> × <i>b</i> × <i>c</i> сделали <b>без крышки</b>. Сколько картона ушло?", pic:boxSVG(3,2,2,"a","b","c"), vars:["a","b","c"], f:"a*b+2*a*c+2*b*c", why:"Как вся поверхность, только верха нет: дно <i>a</i> · <i>b</i> один раз, перед и бок по два раза." },
+        { q:"Аквариум <i>a</i> × <i>b</i> × <i>c</i> налили не доверху: уровень воды на 2 ниже края. Какой объём воды?", pic:boxSVG(3,2,3,"a","b","c"), vars:["a","b","c"], f:"a*b*(c-2)", why:"Вода тоже коробка: дно <i>a</i> · <i>b</i>, а высота не <i>c</i>, а <i>c</i> − 2." }
+      ]}
+    ];
+    var MAIN = 3;
+    var LETTERS = ["a","b","c","n"];
+
+    var current = 1;
+    function unlocked(id){ return student.admin || id===1 || P.done[id-1]; }
+    function renderLevels(){
+      var box = document.getElementById("levels"); box.innerHTML = "";
+      LEVELS.forEach(function(L){
+        var b = el("button","lvl" + (P.done[L.id] ? " done":""));
+        b.setAttribute("aria-pressed", String(current===L.id));
+        b.disabled = !unlocked(L.id);
+        b.innerHTML = "Раунд " + L.id + ". " + L.title + ' <span class="st">' + (P.done[L.id] ? "✓ пройден" : (unlocked(L.id) ? "" : "🔒")) + "</span>";
+        b.addEventListener("click", function(){ current = L.id; start(); });
+        box.appendChild(b);
+      });
+      if (P.done[MAIN]){
+        var f = el("button","lvl");
+        f.setAttribute("aria-pressed", String(current===0));
+        f.innerHTML = "🏆 Кодовое слово";
+        f.addEventListener("click", function(){ current = 0; start(); });
+        box.appendChild(f);
+      }
+    }
+    var t0 = null, timer = null;
+    function start(){
+      renderLevels();
+      if (timer){ clearInterval(timer); timer = null; }
+      var root = document.getElementById("stage"); root.innerHTML = "";
+      if (current === 0) return finale(root);
+      var L = LEVELS[current-1];
+      var k = P.idx[L.id] || 0; if (P.done[L.id] || k >= L.tasks.length) k = 0;
+      if (k === 0){ P.err[L.id] = 0; t0 = Date.now(); saveP(); }
+      if (!t0) t0 = Date.now();
+      play(root, L, k);
+    }
+    function mmss(ms){ var s = Math.floor(ms/1000); return Math.floor(s/60) + ":" + ("0" + s%60).slice(-2); }
+
+    function play(root, L, k){
+      var T = L.tasks[k], isNum = T.num != null, errs = 0;
+      var card = el("div","card");
+      card.innerHTML = '<div class="task-head"><h2>Раунд ' + L.id + ". " + L.title + '</h2><span class="counter">Задача ' + (k+1) + " из " + L.tasks.length + ' · <span class="clock" id="clk">0:00</span></span></div>' +
+        (T.pic ? T.pic : "") + '<p class="q">' + T.q + "</p>" +
+        '<div class="ans-row">' + (isNum ? "<span>Ответ:</span>" : "<span>Ответ:</span>") +
+        '<input class="expr' + (isNum ? " num" : "") + '" id="v" autocomplete="off" autocapitalize="off" spellcheck="false" ' + (isNum ? 'inputmode="numeric"' : "") + '><button class="b" id="ok">Проверить</button></div>' +
+        (isNum ? "" : '<div class="preview" id="pv"></div><div class="pad" id="pad"></div>') +
+        '<div class="msg" id="msg"></div>';
+      root.appendChild(card);
+      var msg = card.querySelector("#msg"), inp = card.querySelector("#v");
+      timer = setInterval(function(){ var c = document.getElementById("clk"); if (c) c.textContent = mmss(Date.now() - t0); }, 500);
+
+      if (!isNum){
+        var pad = card.querySelector("#pad"), pv = card.querySelector("#pv");
+        var keys = T.vars.map(function(v){ return {t:v, l:true}; }).concat(["+","−","·",":","(",")"].map(function(v){ return {t:v}; })).concat([{t:"⌫", del:true}]);
+        keys.forEach(function(kk){
+          var b = el("button", kk.l ? "l" : "", kk.t); b.type = "button";
+          b.onclick = function(){
+            if (kk.del) inp.value = inp.value.slice(0,-1);
+            else inp.value += kk.t;
+            inp.focus(); upd();
+          };
+          pad.appendChild(b);
+        });
+        var upd = function(){
+          var s = normExpr(inp.value);
+          pv.innerHTML = s ? "Ты написал: <b>" + pretty(s.replace(/([0-9a-z)])(?=[a-z(])/g,"$1*")) + "</b>" : "";
+        };
+        inp.addEventListener("input", upd);
+      }
+
+      function go(){
+        if (isNum){
+          var v = String(inp.value||"").trim().replace(",",".");
+          if (!/^\d+(\.\d+)?$/.test(v)) return setMsg(msg,"warn","Впиши число.");
+          if (Number(v) === T.num) return solved();
+          errs++; P.err[L.id] = (P.err[L.id]||0) + 1; saveP();
+          return setMsg(msg,"bad","Пока не так. " + T.why);
+        }
+        var c = compile(inp.value, T.vars);
+        if (c.err === "empty") return setMsg(msg,"warn","Напиши выражение с буквами.");
+        if (c.err === "chars") return setMsg(msg,"warn","Тут есть лишние знаки. Можно писать только буквы, числа, + − · : и скобки.");
+        if (c.err === "letter") return setMsg(msg,"warn","Буквы <i>" + c.letter + "</i> в задаче нет. Используй: " + T.vars.map(function(x){ return "<i>"+x+"</i>"; }).join(", ") + ".");
+        if (c.err === "syntax") return setMsg(msg,"warn","Не получается прочитать выражение. Проверь скобки и знаки.");
+        var good = new Function(T.vars.join(","), "return (" + T.f + ");");
+        if (sameFormula(c.f, good, T.vars)) return solved();
+        errs++; P.err[L.id] = (P.err[L.id]||0) + 1; saveP();
+        var t = "Пока не так. ";
+        if (!/[a-z]/.test(c.s)) t = "Ответ должен быть с буквой: мы не знаем, какое там число. ";
+        setMsg(msg,"bad", t + T.why);
+      }
+      card.querySelector("#ok").onclick = go;
+      inp.addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
+
+      function solved(){
+        inp.disabled = true; card.querySelector("#ok").disabled = true;
+        card.querySelectorAll(".pad button").forEach(function(b){ b.disabled = true; });
+        var shown = isNum ? "" : " Можно записать так: <b class='v'>" + pretty(T.f) + "</b>";
+        var last = k+1 >= L.tasks.length;
+        if (last){
+          clearInterval(timer); timer = null;
+          var e = P.err[L.id] || 0, stars = e === 0 ? 3 : e <= 2 ? 2 : 1, time = mmss(Date.now() - t0);
+          var wasDone = P.done[L.id];
+          P.done[L.id] = true; P.idx[L.id] = 0; saveP();
+          if (!wasDone) sendLevel(L.id, L.title, "время " + time + ", ошибок " + e);
+          var nextTxt = L.id < MAIN ? "Следующий раунд →" : "К кодовому слову →";
+          setMsg(msg,"ok","Верно!" + shown + '<div style="margin-top:8px">Раунд пройден за <b>' + time + '</b>. <span class="stars">' + "⭐".repeat(stars) + "</span>" +
+            (stars < 3 ? '<div class="small-note" style="text-align:left">Пройди раунд ещё раз без ошибок, чтобы получить три звезды.</div>' : "") +
+            '</div><div style="margin-top:8px"><button class="b good" id="nx">' + nextTxt + "</button></div>");
+          msg.querySelector("#nx").onclick = function(){ current = L.id < MAIN ? L.id + 1 : 0; t0 = null; start(); window.scrollTo(0, document.getElementById("levels").offsetTop - 10); };
+        } else {
+          P.idx[L.id] = k+1; saveP();
+          setMsg(msg,"ok","Верно! 🎉" + shown + '<div style="margin-top:8px"><button class="b good" id="nx">Дальше →</button></div>');
+          msg.querySelector("#nx").onclick = function(){ start(); };
+          msg.querySelector("#nx").focus();
+        }
+      }
+      if (!isNum) {}
+      inp.focus({preventScroll:true});
+    }
+
+    function finale(root){
+      var card = el("div","card final");
+      card.innerHTML = '<div class="big">🏆</div><h2>Три раунда пройдены!</h2>' +
+        "<p>Вот кодовое слово. Впиши его в домашнем задании:</p>" +
+        '<div class="code">' + CODE_WORD + "</div>" +
+        (P.done[4] ? "<p>И раунд ★ тоже пройден. Здорово!</p>" :
+          '<p class="small-note">Хочешь ещё? Попробуй раунд ★ «Хитрые коробки».</p>') +
+        '<a class="b" style="display:inline-block;text-decoration:none;margin-top:6px;padding:9px 16px;border-radius:9px;background:var(--accent);color:#fff;font-weight:600" href="index.html">← К заданиям</a>';
+      root.appendChild(card);
+    }
+
+    current = !P.done[1] ? 1 : !P.done[2] ? 2 : !P.done[3] ? 3 : 0;
+    start();
+  })();
+  </script>
+</body>
+</html>
