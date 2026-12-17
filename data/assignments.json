@@ -19058,6 +19058,108 @@
    ]
   },
   {
+   "id": "timdz20",
+   "title": "ДЗ №20 — уравнения с ограничениями: корень, логарифм, дробь",
+   "students": [
+    "timur"
+   ],
+   "kind": "homework",
+   "task_numbers": [
+    13
+   ],
+   "deadline": "2026-12-19T16:00:00",
+   "intro": "Срок: суббота 19 декабря, до занятия. Это задачи 14-19 из дополнительного листа 17 декабря. Решай в тетради полностью, с отбором корней, потом выбирай ответ из вариантов. Решение на фото. Долги по ДЗ №17-19 тоже до субботы.",
+   "problems": [
+    {
+     "id": "timdz20-01",
+     "task_number": 13,
+     "section": "Уравнения с ограничениями",
+     "section_note": "<p>Пункт а: выбери номер верного ответа, в поле одна цифра.</p><p>Пункт б: выбери все числа из списка, которые являются корнями уравнения на этом отрезке. Номера запиши подряд по возрастанию, без пробелов и запятых. Например, если подходят 2 и 4, пиши 24.</p><p>Сначала реши задачу в тетради и только потом сверяйся с вариантами. Решение на фото.</p>",
+     "statement": "<b>1.</b> а) Решите уравнение $\\dfrac{\\sin x}{\\sin^2\\dfrac{x}{2}}=4\\cos^2\\dfrac{x}{2}$.<br>1) $x=\\frac{\\pi}{2}+2\\pi k$<br>2) $x=\\pi k;\\ x=\\frac{\\pi}{2}+2\\pi k$<br>3) $x=\\pi+2\\pi k;\\ x=\\frac{\\pi}{2}+2\\pi k$<br>4) $x=\\pi+2\\pi k;\\ x=\\frac{\\pi}{2}+\\pi k$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[-\\frac{9\\pi}{2};\\,-3\\pi\\right]$?<br>1) $-\\frac{9\\pi}{2}$<br>2) $-4\\pi$<br>3) $-\\frac{7\\pi}{2}$<br>4) $-3\\pi$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "86e50149658661312a9e0b35558d84f6c6d3da797f552a9657fe0558ca40cdef"
+      }
+     ]
+    },
+    {
+     "id": "timdz20-02",
+     "task_number": 13,
+     "section": "Уравнения с ограничениями",
+     "statement": "<b>2.</b> а) Решите уравнение $\\left(3\\cos^2x+\\cos x-2\\right)\\sqrt{\\sin x}=0$.<br>1) $x=\\pi k;\\ x=\\pm\\arccos\\frac{2}{3}+2\\pi k$<br>2) $x=\\pi k;\\ x=\\arccos\\frac{2}{3}+2\\pi k$<br>3) $x=\\pi+2\\pi k;\\ x=\\pm\\arccos\\frac{2}{3}+2\\pi k$<br>4) $x=\\pi+2\\pi k;\\ x=\\arccos\\frac{2}{3}+2\\pi k$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[-3\\pi;\\,-\\pi\\right]$?<br>1) $-3\\pi$<br>2) $-2\\pi-\\arccos\\frac{2}{3}$<br>3) $-2\\pi$<br>4) $-2\\pi+\\arccos\\frac{2}{3}$<br>5) $-\\pi$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "8d30c678193105253b548f92bd2e972c39f192ae7cc3af3812c0d7b3bcc6e1ec"
+      }
+     ]
+    },
+    {
+     "id": "timdz20-03",
+     "task_number": 13,
+     "section": "Уравнения с ограничениями",
+     "statement": "<b>3.</b> а) Решите уравнение $2\\log_3^2(3\\cos x)-3\\log_3(3\\cos x)+1=0$.<br>1) $x=2\\pi k;\\ x=\\pm\\arccos\\frac{\\sqrt3}{3}+2\\pi k$<br>2) $x=2\\pi k;\\ x=\\pm\\frac{\\pi}{6}+2\\pi k$<br>3) $x=\\pm\\arccos\\frac{\\sqrt3}{3}+2\\pi k$<br>4) $x=\\pi k;\\ x=\\pm\\arccos\\frac{\\sqrt3}{3}+2\\pi k$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[2\\pi;\\,\\frac{7\\pi}{2}\\right]$?<br>1) $2\\pi$<br>2) $2\\pi+\\arccos\\frac{\\sqrt3}{3}$<br>3) $4\\pi-\\arccos\\frac{\\sqrt3}{3}$<br>4) $3\\pi$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918"
+      }
+     ]
+    },
+    {
+     "id": "timdz20-04",
+     "task_number": 13,
+     "section": "Уравнения с ограничениями",
+     "statement": "<b>4.</b> а) Решите уравнение $\\dfrac{10\\sin^2x-3\\sin x-1}{2\\cos x+\\sqrt3}=0$.<br>1) $x=\\frac{\\pi}{6}+2\\pi k;\\ x=\\frac{5\\pi}{6}+2\\pi k;\\ x=-\\arcsin\\frac15+2\\pi k;\\ x=\\pi+\\arcsin\\frac15+2\\pi k$<br>2) $x=\\frac{\\pi}{6}+2\\pi k;\\ x=-\\arcsin\\frac15+2\\pi k$<br>3) $x=\\frac{5\\pi}{6}+2\\pi k;\\ x=-\\arcsin\\frac15+2\\pi k;\\ x=\\pi+\\arcsin\\frac15+2\\pi k$<br>4) $x=\\frac{\\pi}{6}+2\\pi k;\\ x=-\\arcsin\\frac15+2\\pi k;\\ x=\\pi+\\arcsin\\frac15+2\\pi k$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[-2\\pi;\\,-\\frac{\\pi}{2}\\right]$?<br>1) $-\\frac{11\\pi}{6}$<br>2) $-\\frac{7\\pi}{6}$<br>3) $-\\pi+\\arcsin\\frac15$<br>4) $-2\\pi-\\arcsin\\frac15$<br>5) $-\\pi-\\arcsin\\frac15$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278"
+      }
+     ]
+    },
+    {
+     "id": "timdz20-05",
+     "task_number": 13,
+     "section": "Уравнения с ограничениями",
+     "statement": "<b>5.</b> Решите уравнение $\\dfrac{2\\cos^3x+3\\cos^2x+\\cos x}{\\sqrt{\\operatorname{ctg}x}}=0$. Выберите номер верного ответа.<br>1) $x=\\pm\\frac{2\\pi}{3}+2\\pi k$<br>2) $x=-\\frac{2\\pi}{3}+2\\pi k$<br>3) $x=\\frac{\\pi}{2}+\\pi k;\\ x=-\\frac{2\\pi}{3}+2\\pi k$<br>4) $x=\\frac{2\\pi}{3}+2\\pi k$",
+     "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+    },
+    {
+     "id": "timdz20-06",
+     "task_number": 13,
+     "section": "Уравнения с ограничениями",
+     "statement": "<b>6.</b> Решите уравнение $\\dfrac{\\operatorname{tg}^3x-\\operatorname{tg}x}{\\sqrt{-\\sin x}}=0$. Выберите номер верного ответа.<br>1) $x=-\\frac{\\pi}{4}+2\\pi k;\\ x=-\\frac{3\\pi}{4}+2\\pi k$<br>2) $x=\\pi k;\\ x=\\pm\\frac{\\pi}{4}+\\pi k$<br>3) $x=\\pm\\frac{\\pi}{4}+\\pi k$<br>4) $x=\\pi+2\\pi k;\\ x=-\\frac{\\pi}{4}+2\\pi k;\\ x=-\\frac{3\\pi}{4}+2\\pi k$",
+     "answer_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    }
+   ]
+  },
+  {
    "id": "nikdz6",
    "title": "ДЗ №6. Вероятность, трапеция",
    "students": [
