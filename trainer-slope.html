@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наклон: касательная и производная</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f9fb; --paper: #fff; --grid: #e6edf3; --ink: #17232d; --muted: #5d6d79;
+  --line: #d5dee6; --faint: #c3ced7;
+  --accent: #1f6f8b; --accent-soft: #e3f0f5;
+  --ok: #2f7d4f; --ok-soft: #e4f3ea; --no: #b5452f; --no-soft: #fbe9e4;
+  --warn: #b8730a; --warn-soft: #fff4dd;
+  --curve: #17232d; --tang: #d0532e; --tb: #1f63c9; --tc: #2f8a46; --axis: #8a99a5; --gl: #e3eaf0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 22px 14px 56px; color: var(--ink); background: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px; font: 16px/1.55 "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+h1 { margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.2; }
+.lead { margin: 0; color: var(--muted); max-width: 72ch; }
+.idea { background: #fff; border: 2px solid var(--accent); border-radius: 14px; padding: 12px 16px;
+        text-align: center; font-family: "Times New Roman", Times, serif; font-size: 1.3rem; }
+.idea small { display: block; font: 400 .86rem "Golos Text", sans-serif; color: var(--muted); margin-top: 4px; }
+.modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.tp { font: 600 .86rem "Golos Text", sans-serif; padding: 7px 12px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--paper); color: var(--accent); cursor: pointer; }
+.tp:hover { border-color: var(--accent); }
+.tp.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tp.done { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+.tp.on.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+         padding: clamp(14px, 3vw, 20px); display: flex; flex-direction: column; gap: 12px; }
+.qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.qtitle { font-weight: 700; font-size: 1.05rem; }
+.qcount { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.body { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .body { grid-template-columns: minmax(0, 1fr); } }
+.body.wide { grid-template-columns: minmax(0, 1fr); }
+svg.plane { width: 100%; height: auto; display: block; border: 1px solid var(--line);
+            border-radius: 8px; background: #fff; }
+.ask { font-size: 1.08rem; }
+.ask .fm { font-family: "Times New Roman", Times, serif; font-size: 1.12em; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { font: 600 1rem "Golos Text", sans-serif; padding: 10px 16px; border-radius: 10px;
+       border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; min-width: 64px; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; opacity: .75; }
+.opt.pick { border-color: var(--accent); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); opacity: 1; }
+.opt.wrong { border-color: var(--no); background: var(--no-soft); color: var(--no); opacity: 1; }
+.inrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input.num { width: 7em; font: 600 1.05rem "Golos Text", sans-serif; text-align: center;
+            padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+input.num:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.go { font: 600 1rem "Golos Text", sans-serif; padding: 10px 20px; border-radius: 10px;
+            border: 1.5px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.go.ghost { background: #fff; color: var(--accent); }
+.fb { border-radius: 10px; padding: 10px 14px; display: none; line-height: 1.5; }
+.fb.show { display: block; }
+.fb.y { background: var(--ok-soft); border-left: 3px solid var(--ok); }
+.fb.n { background: var(--no-soft); border-left: 3px solid var(--no); }
+.fb b { color: inherit; }
+.chain { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.dot { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--faint); background: #fff; }
+.dot.f { background: var(--ok); border-color: var(--ok); }
+.chain span.cl { font-size: .86rem; color: var(--muted); margin-right: 4px; }
+.note { font-size: .9rem; color: var(--muted); }
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+       background: var(--accent-soft); border-radius: 10px; padding: 9px 14px; font-size: .92rem; }
+.bar b { color: var(--accent); }
+.done-box { background: var(--ok-soft); border: 1px solid var(--ok); border-radius: 12px;
+            padding: 14px 16px; display: none; }
+.done-box.show { display: block; }
+.fmla { font-family: "Times New Roman", Times, serif; font-size: 1.15em; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .88rem; color: var(--muted); margin-top: 2px; }
+.legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 5px; }
+
+.topbar { background: #fff; border-bottom: 1px solid var(--line); margin: -22px -14px 18px; }
+.topbar .row { max-width: 980px; margin: 0 auto; padding: 11px 16px; display: flex;
+               align-items: center; justify-content: space-between; gap: 12px; }
+.topbar .logo { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 16px; }
+.topbar .right { font-size: 13px; color: var(--muted); display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.topbar a { color: var(--accent); text-decoration: none; }
+.final { text-align: center; padding: 22px 18px; background: var(--ok-soft); border: 1px solid var(--ok);
+         border-radius: 14px; display: none; }
+.final.show { display: block; }
+.final .big { font-size: 42px; line-height: 1.1; }
+.final h2 { margin: 6px 0; font-size: 1.2rem; }
+.code { display: inline-block; font: 700 28px Georgia, serif; letter-spacing: 6px; padding: 10px 22px;
+        border: 2px dashed var(--ok); border-radius: 14px; margin: 10px 0; color: var(--ok); }
+.final .small { font-size: .9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="row">
+    <span class="logo">Pelegrina Math</span>
+    <span class="right">
+      <span>Ученик: <b id="student-name">…</b></span>
+      <a href="index.html">← К заданиям</a>
+      <a href="#" id="logout">сменить</a>
+    </span>
+  </div>
+</div>
+<div class="wrap">
+
+<h1>Наклон: касательная и производная</h1>
+<p class="lead">Пять минут в день. Один и тот же вопрос в разных обёртках, пока ответ не станет
+автоматическим. Уровень закрывается не количеством задач, а <b>пятью верными ответами подряд</b>:
+случайное попадание так не проходит. Когда закроешь пять уровней, появится кодовое слово для домашнего задания.</p>
+
+<div class="idea">
+  <i>f</i>&prime;(<i>x</i><sub>0</sub>) = угловой коэффициент касательной в точке <i>x</i><sub>0</sub>
+  <small>Производная это не «такая формула», а число, которое показывает, как наклонена касательная.</small>
+</div>
+
+<div class="bar">
+  <span>Дней подряд: <b id="streakDays">0</b></span>
+  <span>Сегодня верных: <b id="todayN">0</b></span>
+  <span>Всего верных: <b id="totalN">0</b></span>
+  <button class="tp" id="resetBtn" style="margin-left:auto">сбросить прогресс</button>
+</div>
+
+<div class="modes" id="modes"></div>
+
+<div class="sheet">
+  <div class="qhead">
+    <div class="qtitle" id="qtitle">Выбери уровень</div>
+    <div class="qcount" id="qcount"></div>
+  </div>
+
+  <div class="chain" id="chain"></div>
+
+  <div class="body" id="body">
+    <div id="pic"></div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="ask" id="ask"></div>
+      <div id="answer"></div>
+      <div class="fb" id="fb"></div>
+      <div><button class="go" id="next" style="display:none">Дальше</button></div>
+    </div>
+  </div>
+
+  <div class="done-box" id="doneBox"></div>
+</div>
+
+<div class="final" id="final"></div>
+
+<p class="note">Если в каком-то уровне подряд не идёт, это и есть то место, где связь не держится.
+Не пропускай его: именно он и нужен.</p>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/stats.js"></script>
+<script>
+"use strict";
+
+/* ---------- утилиты ---------- */
+const $ = id => document.getElementById(id);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function fmtNum(v) {
+  if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v));
+  return String(v).replace(".", ",");
+}
+function parseNum(s) {
+  s = String(s).trim().replace(/\s/g, "").replace(",", ".").replace(/[−–—]/g, "-");
+  if (!s) return null;
+  const fr = s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if (fr) return parseFloat(fr[1]) / parseFloat(fr[2]);
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
+  return parseFloat(s);
+}
+const near = (a, b) => Math.abs(a - b) < 1e-6;
+
+/* ---------- прогресс ---------- */
+const student = (typeof requireStudent === "function") ? requireStudent() : { id: null, name: "гость" };
+const CODE_WORD = "ГОРКА";
+document.getElementById("student-name").textContent = student.name + (student.admin ? " (админ)" : "");
+document.getElementById("logout").addEventListener("click", e => {
+  e.preventDefault(); localStorage.removeItem("student"); location.reload();
+});
+
+function sendLevel(num, title, summary) {
+  if (student && student.admin) return;
+  const row = {
+    student: student.name, student_id: student.id || "",
+    assignment_id: "trainer_slope", assignment_title: "Тренажёр «Наклон»",
+    problem_id: "slope_level" + num, task_number: 8,
+    answer: title + ": " + summary, correct: true, attempt: 1,
+    on_time: true, deadline: "", time: new Date().toISOString()
+  };
+  try { const b = JSON.parse(localStorage.getItem("attempts_backup") || "[]"); b.push(row);
+        localStorage.setItem("attempts_backup", JSON.stringify(b)); } catch (e) {}
+  if (!window.CONFIG || !CONFIG.endpoint) return;
+  const payload = JSON.stringify(row);
+  try {
+    if (navigator.sendBeacon) navigator.sendBeacon(CONFIG.endpoint, new Blob([payload], { type: "text/plain;charset=utf-8" }));
+    else fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", keepalive: true,
+                                  headers: { "Content-Type": "text/plain;charset=utf-8" }, body: payload });
+  } catch (e) {}
+}
+
+const KEY = "tangent-drill-" + (student.id || (student.name || "anon").toLowerCase());
+let P = { days: [], total: 0, done: {} };
+try { const raw = localStorage.getItem(KEY); if (raw) P = Object.assign(P, JSON.parse(raw)); } catch (e) {}
+const today = () => new Date().toISOString().slice(0, 10);
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+function markDay() {
+  const t = today();
+  if (!P.days.includes(t)) P.days.push(t);
+  P.days = P.days.slice(-120);
+  save();
+}
+function streak() {
+  const set = new Set(P.days);
+  let n = 0, d = new Date();
+  for (;;) {
+    const s = d.toISOString().slice(0, 10);
+    if (set.has(s)) { n++; d.setDate(d.getDate() - 1); } else break;
+  }
+  return n;
+}
+function todayCount() { return (P.done[today()] || 0); }
+function addCorrect() {
+  P.total = (P.total || 0) + 1;
+  P.done[today()] = todayCount() + 1;
+  markDay(); save(); paintBar();
+}
+function paintBar() {
+  $("streakDays").textContent = streak();
+  $("todayN").textContent = todayCount();
+  $("totalN").textContent = P.total || 0;
+}
+
+/* ---------- рисование ---------- */
+const W = 420, H = 360, CELL = 30;
+const OX = W / 2, OY = H / 2;
+const toX = x => OX + x * CELL, toY = y => OY - y * CELL;
+
+function gridSvg(inner, extra) {
+  let g = "";
+  for (let x = -7; x <= 7; x++) g += `<line x1="${toX(x)}" y1="0" x2="${toX(x)}" y2="${H}" stroke="var(--gl)" stroke-width="1"/>`;
+  for (let y = -6; y <= 6; y++) g += `<line x1="0" y1="${toY(y)}" x2="${W}" y2="${toY(y)}" stroke="var(--gl)" stroke-width="1"/>`;
+  g += `<line x1="0" y1="${OY}" x2="${W}" y2="${OY}" stroke="var(--axis)" stroke-width="1.5"/>`;
+  g += `<line x1="${OX}" y1="0" x2="${OX}" y2="${H}" stroke="var(--axis)" stroke-width="1.5"/>`;
+  g += `<text x="${W - 12}" y="${OY - 7}" font-size="13" font-style="italic" fill="var(--muted)">x</text>`;
+  g += `<text x="${OX + 7}" y="14" font-size="13" font-style="italic" fill="var(--muted)">y</text>`;
+  g += `<circle cx="${toX(1)}" cy="${OY}" r="2.4" fill="var(--axis)"/><text x="${toX(1) - 3}" y="${OY + 16}" font-size="12" fill="var(--muted)">1</text>`;
+  g += `<circle cx="${OX}" cy="${toY(1)}" r="2.4" fill="var(--axis)"/><text x="${OX - 14}" y="${toY(1) + 4}" font-size="12" fill="var(--muted)">1</text>`;
+  return `<svg class="plane" viewBox="0 0 ${W} ${H}" role="img">
+    <defs><clipPath id="cp"><rect x="1" y="1" width="${W - 2}" height="${H - 2}"/></clipPath></defs>
+    ${g}<g clip-path="url(#cp)">${inner}</g>${extra || ""}</svg>`;
+}
+
+/* кривая, у которой в точке x0 производная ровно k */
+function makeCurve(k, x0, y0) {
+  /* кривизна растёт вместе с наклоном, иначе при крутой касательной
+     график зрительно сливается с прямой и вопрос теряет смысл */
+  const scale = 0.5 + 0.35 * Math.abs(k);
+  const b = pick([-0.9, -0.75, -0.6, 0.6, 0.75, 0.9]) * scale;
+  const a = pick([-1, 1]) * (0.09 + 0.05 * Math.abs(k)) * 0.6;
+  const f = x => y0 + k * (x - x0) + b * (x - x0) * (x - x0) + a * Math.pow(x - x0, 3);
+  return { f, a, b };
+}
+function pathOf(f, x1, x2) {
+  let d = "";
+  for (let i = 0; i <= 260; i++) {
+    const x = x1 + (x2 - x1) * i / 260, y = f(x);
+    if (!isFinite(y) || Math.abs(y) > 40) { d += ""; continue; }
+    d += (d ? " L" : "M") + toX(x).toFixed(1) + " " + toY(y).toFixed(1);
+  }
+  return d;
+}
+function lineOf(k, x0, y0) {
+  const f = x => y0 + k * (x - x0);
+  return pathOf(f, -7.5, 7.5);
+}
+
+/* картинка «график + касательная в точке» */
+function drawTangent(k, opts) {
+  opts = opts || {};
+  const x0 = opts.x0, y0 = opts.y0;
+  const c = makeCurve(k, x0, y0);
+  let s = `<path d="${pathOf(c.f, -7.5, 7.5)}" fill="none" stroke="var(--curve)" stroke-width="2.6"/>`;
+  s += `<path d="${lineOf(k, x0, y0)}" fill="none" stroke="var(--tang)" stroke-width="1.8"/>`;
+  s += `<line x1="${toX(x0)}" y1="${toY(y0)}" x2="${toX(x0)}" y2="${OY}" stroke="var(--tang)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+  s += `<circle cx="${toX(x0)}" cy="${toY(y0)}" r="4.4" fill="var(--tang)"/>`;
+  /* подпись ставим дальше от оси, чтобы не наехать на единичные метки */
+  const lbl = `<text x="${toX(x0) + 5}" y="${OY + (y0 >= 0 ? 31 : -19)}" font-size="13" font-style="italic" fill="var(--tang)">x₀</text>`;
+  return gridSvg(s, "") .replace("</svg>", lbl + "</svg>");
+}
+
+function goodPoint(k) {
+  /* точка касания целая и касательная не улетает за кадр */
+  for (let t = 0; t < 60; t++) {
+    const x0 = rnd(-3, 3), y0 = rnd(-2, 2);
+    if (Math.abs(y0 + k * (5 - x0)) < 14 && Math.abs(y0 + k * (-5 - x0)) < 14) return { x0, y0 };
+  }
+  return { x0: 0, y0: 0 };
+}
+
+/* ---------- уровни ---------- */
+const KS = [-3, -2, -1.5, -1, -0.5, -0.25, 0.25, 0.5, 1, 1.5, 2, 3];
+const KS_EASY = [-3, -2, -1, -0.5, 0.5, 1, 2, 3];
+
+const LEVELS = [
+  {
+    id: "sign", name: "1. Знак",
+    title: "Куда смотрит касательная",
+    make() {
+      const k = pick([...KS, 0, 0]);
+      const p = goodPoint(k);
+      return {
+        pic: drawTangent(k, p),
+        ask: "Касательная проведена в точке <span class='fm'><i>x</i><sub>0</sub></span>. Каким будет значение производной в этой точке?",
+        opts: ["больше нуля", "равно нулю", "меньше нуля"],
+        right: k > 0 ? 0 : (k === 0 ? 1 : 2),
+        why: k > 0 ? "Касательная поднимается слева направо, значит производная положительна."
+           : (k === 0 ? "Касательная горизонтальна, значит производная равна нулю."
+                      : "Касательная опускается слева направо, значит производная отрицательна.")
+      };
+    }
+  },
+  {
+    id: "value", name: "2. Счёт по клеткам",
+    title: "Чему равна производная",
+    make() {
+      const k = pick(KS);
+      const p = goodPoint(k);
+      return {
+        pic: drawTangent(k, p),
+        ask: "Найди значение производной в точке <span class='fm'><i>x</i><sub>0</sub></span>. Считай по клеткам: на сколько поднимается или опускается касательная, когда идёшь на одну клетку вправо.",
+        input: true, right: k,
+        why: "Касательная за одну клетку вправо " + (k >= 0 ? "поднимается" : "опускается") +
+             " на " + fmtNum(Math.abs(k)) + ", значит f′(x₀) = " + fmtNum(k) + "."
+      };
+    }
+  },
+  {
+    id: "back", name: "3. Наоборот",
+    title: "Дано число, найди касательную",
+    make() {
+      const k = pick(KS_EASY);
+      const p = goodPoint(k);
+      const others = shuffle(KS_EASY.filter(v => v !== k && Math.abs(v - k) > 0.4)).slice(0, 2);
+      const all = shuffle([k, ...others]);
+      const cols = ["var(--tang)", "var(--tb)", "var(--tc)"];
+      const names = ["А", "Б", "В"];
+      const c = makeCurve(k, p.x0, p.y0);
+      let s = `<path d="${pathOf(c.f, -7.5, 7.5)}" fill="none" stroke="var(--curve)" stroke-width="2.6"/>`;
+      all.forEach((kk, i) => {
+        s += `<path d="${lineOf(kk, p.x0, p.y0)}" fill="none" stroke="${cols[i]}" stroke-width="1.8"/>`;
+      });
+      s += `<circle cx="${toX(p.x0)}" cy="${toY(p.y0)}" r="4.4" fill="var(--ink)"/>`;
+      let lab = "";
+      all.forEach((kk, i) => {
+        const xx = p.x0 + 2.6, yy = p.y0 + kk * 2.6;
+        lab += `<text x="${toX(xx)}" y="${toY(Math.max(-5.3, Math.min(5.3, yy))) - 5}" font-size="14" font-weight="700" fill="${cols[i]}">${names[i]}</text>`;
+      });
+      return {
+        pic: gridSvg(s, "").replace("</svg>", lab + "</svg>"),
+        ask: "Через отмеченную точку проведены три прямые. Какая из них касательная, если <span class='fm'><i>f</i>&prime;(<i>x</i><sub>0</sub>) = " + fmtNum(k) + "</span>?",
+        opts: names,
+        right: all.indexOf(k),
+        why: "Нужен наклон " + fmtNum(k) + ": за клетку вправо прямая " +
+             (k >= 0 ? "поднимается" : "опускается") + " на " + fmtNum(Math.abs(k)) + "."
+      };
+    }
+  },
+  {
+    id: "words", name: "4. Перевод",
+    title: "Фраза из условия в формулу",
+    bank: [
+      { q: "Касательная параллельна прямой <span class='fm'>y = 4x &minus; 1</span>", o: ["f′(x₀) = 4", "f′(x₀) = −1", "f′(x₀) = 0"], r: 0,
+        w: "У параллельных прямых одинаковый угловой коэффициент, а он у касательной и есть производная." },
+      { q: "Касательная параллельна оси абсцисс", o: ["f′(x₀) = 0", "f′(x₀) = 1", "производной не существует"], r: 0,
+        w: "Ось абсцисс это прямая y = 0, её угловой коэффициент равен нулю." },
+      { q: "Касательная параллельна прямой <span class='fm'>y = &minus;2x + 7</span>", o: ["f′(x₀) = −2", "f′(x₀) = 7", "f′(x₀) = 2"], r: 0,
+        w: "Берём только коэффициент при x. Свободный член на наклон не влияет." },
+      { q: "Функция в точке убывает", o: ["f′(x₀) < 0", "f′(x₀) > 0", "f′(x₀) = 0"], r: 0,
+        w: "Убывает значит касательная опускается, её коэффициент отрицателен." },
+      { q: "Прямая <span class='fm'>y = x + 3</span> является касательной к графику", o: ["f′(x₀) = 1 и f(x₀) = x₀ + 3", "только f′(x₀) = 1", "только f(x₀) = x₀ + 3"], r: 0,
+        w: "Слово «является» требует двух условий сразу: наклоны совпали и точки совпали." },
+      { q: "Прямая <span class='fm'>y = 5x</span> параллельна касательной к графику", o: ["только f′(x₀) = 5", "f′(x₀) = 5 и f(x₀) = 5x₀", "только f(x₀) = 5x₀"], r: 0,
+        w: "«Параллельна касательной» это лишь про наклон, точки совпадать не обязаны." },
+      { q: "В точке <span class='fm'><i>x</i><sub>0</sub></span> у графика функции вершина", o: ["f′(x₀) = 0", "f′(x₀) > 0", "f′(x₀) < 0"], r: 0,
+        w: "В вершине подъём сменяется спуском, касательная горизонтальна." },
+      { q: "Угол наклона касательной к оси абсцисс равен 45°", o: ["f′(x₀) = 1", "f′(x₀) = 45", "f′(x₀) = 0,45"], r: 0,
+        w: "Производная равна тангенсу угла наклона, а tg 45° = 1." },
+      { q: "Две касательные: в точке A коэффициент 3, в точке B коэффициент 0,5", o: ["в A график круче", "в B график круче", "одинаково"], r: 0,
+        w: "Чем больше модуль производной, тем круче идёт график." },
+      { q: "Касательная в точке <span class='fm'><i>x</i><sub>0</sub></span> горизонтальна, слева функция росла, справа убывает", o: ["точка максимума", "точка минимума", "перегиб"], r: 0,
+        w: "Плюс сменился минусом, значит это точка максимума." },
+      { q: "Материальная точка движется по закону <span class='fm'>x(t)</span>. Чему равна скорость?", o: ["x′(t)", "x(t) : t", "сумме x(t) и t"], r: 0,
+        w: "Скорость это производная координаты по времени." },
+      { q: "<span class='fm'>F(x)</span> первообразная для <span class='fm'>f(x)</span>. Что верно?", o: ["F′(x) = f(x)", "f′(x) = F(x)", "F(x) = f(x)"], r: 0,
+        w: "Первообразная это та функция, от которой наша получается дифференцированием." }
+    ],
+    make() {
+      const b = pick(this.bank);
+      const idx = b.o.map((t, i) => i);
+      const sh = shuffle(idx.slice());
+      return {
+        wide: true,
+        ask: b.q + "<br><span class='note'>Как это записывается формулой?</span>",
+        opts: sh.map(i => b.o[i]),
+        right: sh.indexOf(b.r),
+        why: b.w
+      };
+    }
+  },
+  {
+    id: "formula", name: "5. От формулы",
+    title: "Производная из формулы, наклон в точке",
+    make() {
+      const t = rnd(1, 4);
+      let f, d, x0, ans, show;
+      if (t === 1) {
+        const a = pick([1, 1, 2, 3]), b = rnd(-8, 8); x0 = rnd(-3, 3);
+        show = "f(x) = " + (a === 1 ? "x²" : a + "x²") + (b >= 0 ? " + " + b + "x" : " − " + (-b) + "x") + " + 5";
+        ans = 2 * a * x0 + b;
+        d = "f′(x) = " + (2 * a === 1 ? "x" : 2 * a + "x") + (b >= 0 ? " + " + b : " − " + (-b));
+      } else if (t === 2) {
+        const a = pick([1, 2]), b = rnd(-6, 6); x0 = rnd(-2, 2);
+        show = "f(x) = " + (a === 1 ? "x³" : a + "x³") + (b >= 0 ? " + " + b + "x" : " − " + (-b) + "x") + " − 1";
+        ans = 3 * a * x0 * x0 + b;
+        d = "f′(x) = " + (3 * a) + "x²" + (b >= 0 ? " + " + b : " − " + (-b));
+      } else if (t === 3) {
+        const b = rnd(-5, 5), c = rnd(-6, 6); x0 = rnd(-3, 3);
+        show = "f(x) = " + (b >= 0 ? b + "x" : "−" + (-b) + "x") + " + " + (c >= 0 ? c : "(" + c + ")");
+        ans = b;
+        d = "производная линейной функции постоянна: f′(x) = " + b;
+      } else {
+        const a = pick([2, 3, 4]); x0 = rnd(-3, 3);
+        const bb = -2 * a * (x0 + pick([1, 2, -1, -2]));
+        show = "f(x) = " + a + "x²" + (bb >= 0 ? " + " + bb + "x" : " − " + (-bb) + "x") + " + 4";
+        ans = 2 * a * x0 + bb;
+        d = "f′(x) = " + (2 * a) + "x" + (bb >= 0 ? " + " + bb : " − " + (-bb));
+      }
+      return {
+        wide: true,
+        ask: "Дана функция <span class='fm'>" + show + "</span>. Найди значение производной в точке <span class='fm'>x₀ = " + x0 + "</span>. Это и есть наклон касательной в этой точке.",
+        input: true, right: ans,
+        why: d + ", подставляем x₀ = " + x0 + " и получаем " + fmtNum(ans) +
+             ". Касательная в этой точке " + (ans > 0 ? "поднимается" : ans < 0 ? "опускается" : "горизонтальна") + "."
+      };
+    }
+  },
+  {
+    id: "mix", name: "6. Вперемешку",
+    title: "Подход дня: всё вместе",
+    make() {
+      const l = pick(LEVELS.filter(x => x.id !== "mix"));
+      const q = l.make.call(l);
+      q.from = l.name;
+      return q;
+    }
+  }
+];
+
+const NEED = 5;
+
+/* ---------- движок ---------- */
+let cur = null, lvl = null, chain = 0, asked = 0;
+
+function paintModes() {
+  const box = $("modes"); box.innerHTML = "";
+  LEVELS.forEach(l => {
+    const b = document.createElement("button");
+    b.className = "tp" + (lvl && lvl.id === l.id ? " on" : "") + (P.done["lvl_" + l.id] ? " done" : "");
+    b.textContent = l.name;
+    b.onclick = () => startLevel(l);
+    box.appendChild(b);
+  });
+}
+function paintChain() {
+  const c = $("chain"); c.innerHTML = "";
+  if (!lvl) return;
+  const lab = document.createElement("span");
+  lab.className = "cl"; lab.textContent = "подряд верно:";
+  c.appendChild(lab);
+  for (let i = 0; i < NEED; i++) {
+    const d = document.createElement("span");
+    d.className = "dot" + (i < chain ? " f" : "");
+    c.appendChild(d);
+  }
+}
+function startLevel(l) {
+  lvl = l; chain = 0; asked = 0;
+  $("doneBox").classList.remove("show");
+  paintModes(); nextQ();
+}
+function nextQ() {
+  cur = lvl.make.call(lvl);
+  asked++;
+  $("qtitle").textContent = lvl.title + (cur.from ? " · " + cur.from : "");
+  $("qcount").textContent = "вопрос " + asked;
+  $("body").className = "body" + (cur.wide || !cur.pic ? " wide" : "");
+  $("pic").innerHTML = cur.pic || "";
+  $("ask").innerHTML = cur.ask;
+  $("fb").className = "fb";
+  $("next").style.display = "none";
+  paintChain();
+
+  const a = $("answer"); a.innerHTML = "";
+  if (cur.input) {
+    const row = document.createElement("div"); row.className = "inrow";
+    const inp = document.createElement("input");
+    inp.className = "num"; inp.type = "text"; inp.inputMode = "decimal"; inp.placeholder = "число";
+    const btn = document.createElement("button"); btn.className = "go"; btn.textContent = "Проверить";
+    const send = () => {
+      const v = parseNum(inp.value);
+      if (v === null) { inp.focus(); return; }
+      inp.disabled = true; btn.disabled = true;
+      judge(near(v, cur.right), fmtNum(cur.right));
+    };
+    btn.onclick = send;
+    inp.onkeydown = e => { if (e.key === "Enter") send(); };
+    row.appendChild(inp); row.appendChild(btn);
+    a.appendChild(row);
+    const hint = document.createElement("div");
+    hint.className = "note"; hint.textContent = "Дробь можно писать как 0,25 или 1/4";
+    a.appendChild(hint);
+    setTimeout(() => inp.focus(), 30);
+  } else {
+    const box = document.createElement("div"); box.className = "opts";
+    cur.opts.forEach((t, i) => {
+      const b = document.createElement("button");
+      b.className = "opt"; b.innerHTML = t;
+      b.onclick = () => {
+        Array.from(box.children).forEach(x => x.disabled = true);
+        b.classList.add(i === cur.right ? "right" : "wrong");
+        if (i !== cur.right) box.children[cur.right].classList.add("right");
+        judge(i === cur.right, cur.opts[cur.right]);
+      };
+      box.appendChild(b);
+    });
+    a.appendChild(box);
+  }
+}
+function judge(ok, rightText) {
+  const fb = $("fb");
+  if (ok) {
+    chain++; addCorrect();
+    fb.className = "fb show y";
+    fb.innerHTML = "<b>Верно.</b> " + cur.why;
+  } else {
+    chain = 0;
+    fb.className = "fb show n";
+    fb.innerHTML = "<b>Нет, правильный ответ: " + rightText + ".</b> " + cur.why +
+      "<br><span class='note'>Серия обнулилась, считаем заново.</span>";
+  }
+  paintChain();
+  if (chain >= NEED && !P.done["lvl_" + lvl.id]) {
+    P.done["lvl_" + lvl.id] = true; save(); paintModes();
+    const num = LEVELS.indexOf(lvl) + 1;
+    sendLevel(num, lvl.name, "закрыт с " + asked + " вопросов");
+    const d = $("doneBox");
+    d.className = "done-box show";
+    d.innerHTML = "<b>Уровень закрыт: пять верных подряд.</b> Можно переходить к следующему.";
+    checkFinal();
+  } else if (chain >= NEED) {
+    const d = $("doneBox");
+    d.className = "done-box show";
+    d.innerHTML = "<b>Снова пять подряд.</b> Этот уровень уже закрыт, можно идти дальше.";
+  }
+  $("next").style.display = "inline-block";
+}
+function checkFinal() {
+  const main = LEVELS.filter(l => l.id !== "mix");
+  const left = main.filter(l => !P.done["lvl_" + l.id]);
+  const f = $("final");
+  if (left.length) { f.className = "final"; return; }
+  f.className = "final show";
+  f.innerHTML = '<div class="big">&#127942;</div><h2>Все пять уровней закрыты</h2>' +
+    "<p>Вот кодовое слово. Впиши его в домашнем задании в первую задачу:</p>" +
+    '<div class="code">' + CODE_WORD + "</div>" +
+    '<p class="small">Шестой уровень, «Вперемешку», остаётся: пять минут в день, и связь перестанет забываться.</p>';
+}
+
+$("next").onclick = nextQ;
+$("resetBtn").onclick = () => {
+  if (!confirm("Сбросить весь прогресс и цепочку дней?")) return;
+  P = { days: [], total: 0, done: {} }; save(); paintBar(); paintModes();
+};
+
+paintBar();
+paintModes();
+checkFinal();
+startLevel(LEVELS[0]);
+</script>
+</body>
+</html>
