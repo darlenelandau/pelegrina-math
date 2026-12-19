@@ -19160,6 +19160,167 @@
    ]
   },
   {
+   "id": "timdz21",
+   "title": "ДЗ №21 — тригонометрия в показателе и под логарифмом, разложение на множители",
+   "students": [
+    "timur"
+   ],
+   "kind": "homework",
+   "task_numbers": [
+    13
+   ],
+   "deadline": "2026-12-24T16:00:00",
+   "intro": "Срок: четверг 24 декабря, до занятия. Восемь уравнений формата №13: одно показательное, одно логарифмическое и шесть на формулы суммы и произведения. Решай в тетради полностью, потом выбирай ответ из вариантов. Решение на фото.",
+   "problems": [
+    {
+     "id": "timdz21-01",
+     "task_number": 13,
+     "section": "Тригонометрия в показателе и под логарифмом",
+     "section_note": "<p>Пункт а: выбери номер верного ответа, в поле одна цифра.</p><p>Пункт б: выбери все числа из списка, которые являются корнями уравнения на этом отрезке. Номера запиши подряд по возрастанию, без пробелов и запятых. Например, если подходят 2 и 4, пиши 24.</p><p>Сначала реши в тетради полностью, с отбором корней, потом сверяйся с вариантами. Решение на фото.</p>",
+     "statement": "<b>1.</b> а) Решите уравнение $4^{\\cos 2x}+4^{\\cos^2x}=3$.<br>1) $x=\\frac{\\pi}{4}+\\pi k$<br>2) $x=\\frac{\\pi k}{2}$<br>3) $x=\\frac{\\pi}{4}+\\frac{\\pi k}{2}$<br>4) $x=\\frac{\\pi}{4}+\\frac{\\pi k}{2};\\ x=\\pi k$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[-\\frac{3\\pi}{2};\\,0\\right]$?<br>1) $-\\frac{3\\pi}{2}$<br>2) $-\\frac{5\\pi}{4}$<br>3) $-\\pi$<br>4) $-\\frac{3\\pi}{4}$<br>5) $-\\frac{\\pi}{4}$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "011af72a910ac4acf367eef9e6b761e0980842c30d4e9809840f4141d5163ede"
+      }
+     ]
+    },
+    {
+     "id": "timdz21-02",
+     "task_number": 13,
+     "section": "Тригонометрия в показателе и под логарифмом",
+     "statement": "<b>2.</b> а) Решите уравнение $\\log_{\\cos x}\\sin x+\\log_{\\sin x}\\cos x=2$.<br>1) $x=\\frac{\\pi}{4}+\\pi k$<br>2) $x=\\frac{\\pi}{4}+2\\pi k$<br>3) $x=\\pm\\frac{\\pi}{4}+2\\pi k$<br>4) $x=\\frac{\\pi}{4}+\\frac{\\pi k}{2}$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[-4\\pi;\\,-\\pi\\right]$?<br>1) $-\\frac{15\\pi}{4}$<br>2) $-\\frac{13\\pi}{4}$<br>3) $-\\frac{11\\pi}{4}$<br>4) $-\\frac{7\\pi}{4}$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61"
+      }
+     ]
+    },
+    {
+     "id": "timdz21-03",
+     "task_number": 13,
+     "section": "Разложение на множители",
+     "section_note": "<p>Формулы, которые разобрали 19 декабря: сумма и разность синусов и косинусов в произведение, произведение в сумму, синус и косинус суммы и разности углов. Ищи, какие слагаемые сгруппировать, чтобы вылез общий множитель.</p>",
+     "statement": "<b>3.</b> а) Решите уравнение $\\sin 5x+\\sin x=2\\sin 3x$.<br>1) $x=\\pi k$<br>2) $x=\\frac{\\pi k}{6}$<br>3) $x=\\frac{\\pi k}{3};\\ x=\\frac{\\pi}{4}+\\frac{\\pi k}{2}$<br>4) $x=\\frac{\\pi k}{3}$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[-\\pi;\\,0\\right]$?<br>1) $-\\pi$<br>2) $-\\frac{5\\pi}{6}$<br>3) $-\\frac{2\\pi}{3}$<br>4) $-\\frac{\\pi}{2}$<br>5) $-\\frac{\\pi}{3}$<br>6) $0$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "85e63bcfdcfcf1a63ccef788e46665211b53eb6a1f1da18149ab69715516df06"
+      }
+     ]
+    },
+    {
+     "id": "timdz21-04",
+     "task_number": 13,
+     "section": "Разложение на множители",
+     "statement": "<b>4.</b> а) Решите уравнение $\\cos 5x+\\cos x=\\cos 2x$.<br>1) $x=\\frac{\\pi}{4}+\\frac{\\pi k}{2};\\ x=\\pm\\frac{\\pi}{9}+\\frac{2\\pi k}{3}$<br>2) $x=\\frac{\\pi}{4}+\\frac{\\pi k}{2};\\ x=\\pm\\frac{\\pi}{3}+2\\pi k$<br>3) $x=\\pm\\frac{\\pi}{9}+\\frac{2\\pi k}{3}$<br>4) $x=\\frac{\\pi}{4}+\\frac{\\pi k}{2};\\ x=\\pm\\frac{\\pi}{9}+2\\pi k$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[0;\\,\\pi\\right]$?<br>1) $\\frac{\\pi}{9}$<br>2) $\\frac{\\pi}{6}$<br>3) $\\frac{\\pi}{4}$<br>4) $\\frac{5\\pi}{9}$<br>5) $\\frac{3\\pi}{4}$<br>6) $\\frac{7\\pi}{9}$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "5e521797838498c75de95b48b2d7d0f6596a28ae8539597239fa9feb19f91856"
+      }
+     ]
+    },
+    {
+     "id": "timdz21-05",
+     "task_number": 13,
+     "section": "Разложение на множители",
+     "statement": "<b>5.</b> а) Решите уравнение $\\sin\\left(x+\\frac{\\pi}{3}\\right)+\\sin\\left(x-\\frac{\\pi}{3}\\right)=\\sin 2x$.<br>1) $x=\\pm\\frac{\\pi}{3}+2\\pi k$<br>2) $x=\\pi k;\\ x=\\pm\\frac{\\pi}{3}+2\\pi k$<br>3) $x=\\pi k;\\ x=\\pm\\frac{\\pi}{6}+2\\pi k$<br>4) $x=\\frac{\\pi k}{2};\\ x=\\pm\\frac{\\pi}{3}+2\\pi k$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[-2\\pi;\\,-\\frac{\\pi}{2}\\right]$?<br>1) $-2\\pi$<br>2) $-\\frac{5\\pi}{3}$<br>3) $-\\frac{4\\pi}{3}$<br>4) $-\\pi$<br>5) $-\\frac{2\\pi}{3}$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "6affdae3b3c1aa6aa7689e9b6a7b3225a636aa1ac0025f490cca1285ceaf1487"
+      }
+     ]
+    },
+    {
+     "id": "timdz21-06",
+     "task_number": 13,
+     "section": "Разложение на множители",
+     "statement": "<b>6.</b> а) Решите уравнение $2\\cos\\left(x-\\frac{\\pi}{3}\\right)=\\sqrt3\\sin x+\\cos 2x$.<br>1) $x=\\pi k;\\ x=\\pm\\frac{2\\pi}{3}+2\\pi k$<br>2) $x=2\\pi k;\\ x=\\pm\\frac{\\pi}{3}+2\\pi k$<br>3) $x=2\\pi k;\\ x=\\pm\\frac{2\\pi}{3}+2\\pi k$<br>4) $x=\\pm\\frac{2\\pi}{3}+2\\pi k$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[\\pi;\\,\\frac{5\\pi}{2}\\right]$?<br>1) $\\frac{4\\pi}{3}$<br>2) $\\frac{5\\pi}{3}$<br>3) $2\\pi$<br>4) $\\frac{7\\pi}{3}$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278"
+      }
+     ]
+    },
+    {
+     "id": "timdz21-07",
+     "task_number": 13,
+     "section": "Разложение на множители",
+     "statement": "<b>7.</b> а) Решите уравнение $\\sin x\\cos 3x+\\cos x\\sin 3x=\\sin 2x$.<br>1) $x=\\frac{\\pi k}{2}$<br>2) $x=\\pi k;\\ x=\\pm\\frac{\\pi}{6}+2\\pi k$<br>3) $x=\\frac{\\pi}{6}+\\frac{\\pi k}{3}$<br>4) $x=\\pi k;\\ x=\\frac{\\pi}{6}+\\frac{\\pi k}{3}$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[\\frac{\\pi}{2};\\,\\pi\\right]$?<br>1) $\\frac{\\pi}{2}$<br>2) $\\frac{2\\pi}{3}$<br>3) $\\frac{5\\pi}{6}$<br>4) $\\pi$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "5d389f5e2e34c6b0bad96581c22cee0be36dcf627cd73af4d4cccacd9ef40cc3"
+      }
+     ]
+    },
+    {
+     "id": "timdz21-08",
+     "task_number": 13,
+     "section": "Разложение на множители",
+     "statement": "<b>8.</b> а) Решите уравнение $\\sin x\\sin 3x=\\sin 2x\\sin 4x$.<br>1) $x=\\pi k$<br>2) $x=\\frac{\\pi k}{5}$<br>3) $x=\\frac{\\pi k}{5};\\ x=\\frac{\\pi}{4}+\\frac{\\pi k}{2}$<br>4) $x=\\frac{\\pi k}{10}$<br><br>б) Какие из чисел являются корнями этого уравнения на отрезке $\\left[\\frac{\\pi}{2};\\,\\pi\\right]$?<br>1) $\\frac{\\pi}{2}$<br>2) $\\frac{3\\pi}{5}$<br>3) $\\frac{7\\pi}{10}$<br>4) $\\frac{4\\pi}{5}$<br>5) $\\pi$",
+     "fields": [
+      {
+       "name": "а",
+       "label": "а",
+       "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+      },
+      {
+       "name": "б",
+       "label": "б",
+       "answer_hash": "011af72a910ac4acf367eef9e6b761e0980842c30d4e9809840f4141d5163ede"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "nikdz6",
    "title": "ДЗ №6. Вероятность, трапеция",
    "students": [
