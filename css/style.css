@@ -298,3 +298,20 @@ h1 { font-size: 22px; margin: 24px 0 8px; }
 .bk-meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
 .backup-hint { margin: 22px 0 8px; text-align: center; color: var(--muted); font-size: 13px; }
 .backup-hint a { color: var(--accent); }
+
+/* Трекер хвостов */
+.tracker { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.tracker.hidden { display: none; }
+.tr-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 16px; }
+.tr-total { color: var(--red); font-size: 14px; font-weight: 600; }
+.tr-total.ok { color: var(--green); }
+.tr-row { display: block; text-decoration: none; color: inherit; padding: 8px 0; border-top: 1px solid var(--line); }
+.tr-row:hover .tr-name { color: var(--accent); }
+.tr-line { display: flex; justify-content: space-between; gap: 10px; }
+.tr-name { font-weight: 600; }
+.tr-count { font-weight: 600; white-space: nowrap; }
+.tr-topic { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.tr-bar { height: 6px; background: #eef1f5; border-radius: 3px; margin: 6px 0 4px; overflow: hidden; }
+.tr-bar i { display: block; height: 100%; background: var(--amber); }
+.tr-small { color: var(--muted); font-size: 13px; }
+.tr-over { color: var(--red); }

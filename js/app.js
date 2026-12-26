@@ -410,6 +410,54 @@ async function renderIndex() {
     return card;
   }
 
+  // Трекер хвостов (включается флагом tracker у ученика в config.js):
+  // незакрытые ДЗ, сколько решено и номера оставшихся задач.
+  // Задания, помеченные учителем completed, сюда не попадают.
+  renderTracker();
+  function renderTracker() {
+    const box = document.getElementById("tracker");
+    if (!box) return;
+    const cfg = (CONFIG.students || []).find(s => s.id === student.id) || {};
+    if (isAdmin || !cfg.tracker) { box.classList.add("hidden"); return; }
+    const tails = mine.filter(a => a.kind !== "variant" && !isDoneFor(a) && a.problems.length);
+    box.classList.remove("hidden");
+    if (!tails.length) {
+      box.innerHTML = `<div class="tr-head"><b>Хвосты</b><span class="tr-total ok">всё закрыто ✓</span></div>`;
+      return;
+    }
+    function ranges(nums) {
+      const out = [];
+      for (let i = 0; i < nums.length; i++) {
+        let j = i;
+        while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+        out.push(j > i ? nums[i] + "–" + nums[j] : String(nums[i]));
+        i = j;
+      }
+      return out.join(", ");
+    }
+    let left = 0;
+    const rows = tails.map(a => {
+      const progress = getProgress(a.id, student);
+      const total = a.problems.length;
+      const missing = [];
+      a.problems.forEach((p, i) => { if (!progress[p.id]) missing.push(i + 1); });
+      left += missing.length;
+      const solved = total - missing.length;
+      const pct = Math.round(100 * solved / total);
+      const dl = deadlineInfo(a.deadline);
+      const short = a.title.split(" — ")[0];
+      const topic = a.title.includes(" — ") ? a.title.split(" — ").slice(1).join(" — ") : "";
+      const dlText = dl.none ? "" : (dl.overdue ? `<span class="tr-over">срок прошёл ${dl.text}</span>` : `до ${dl.text}`);
+      return `<a class="tr-row" href="assignment.html?id=${encodeURIComponent(a.id)}">
+        <div class="tr-line"><span class="tr-name">${short}</span><span class="tr-count">${solved}/${total}</span></div>
+        ${topic ? `<div class="tr-topic">${topic}</div>` : ""}
+        <div class="tr-bar"><i style="width:${pct}%"></i></div>
+        <div class="tr-line tr-small"><span>осталось: ${missing.length === total ? "все задачи" : "задачи " + ranges(missing)}</span><span>${dlText}</span></div>
+      </a>`;
+    }).join("");
+    box.innerHTML = `<div class="tr-head"><b>Хвосты</b><span class="tr-total">${tails.length} ДЗ · ${left} задач</span></div>${rows}`;
+  }
+
   // Раскладываем задания по вкладкам
   const groups = { todo: [], done: [], variants: [] };
   mine.forEach(a => groups[categoryOf(a)].push(a));
