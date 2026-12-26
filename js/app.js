@@ -57,7 +57,11 @@ function audienceLabel(assignment) {
 // ----- Данные -----
 async function loadData() {
   const res = await fetch("data/assignments.json?v=" + Date.now());
-  return res.json();
+  const data = await res.json();
+  // "credited": [id задач] — учитель засчитал задачи, решённые вне платформы.
+  window.__credited = {};
+  (data.assignments || []).forEach(a => { if (a.credited) window.__credited[a.id] = a.credited; });
+  return data;
 }
 
 // ----- Дедлайны -----
@@ -88,7 +92,9 @@ function progressKey(assignmentId, student) {
   return "progress_" + studentKey(student) + "_" + assignmentId;
 }
 function getProgress(assignmentId, student) {
-  return JSON.parse(localStorage.getItem(progressKey(assignmentId, student)) || "{}");
+  const p = JSON.parse(localStorage.getItem(progressKey(assignmentId, student)) || "{}");
+  if (student && !student.admin) ((window.__credited || {})[assignmentId] || []).forEach(id => { p[id] = true; });
+  return p;
 }
 function markSolved(assignmentId, problemId, student) {
   if (student && student.admin) return; // админ не отмечает прогресс
