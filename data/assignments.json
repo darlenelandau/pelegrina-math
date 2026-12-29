@@ -21012,6 +21012,247 @@
      "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
     }
    ]
+  },
+  {
+   "id": "nikdz8",
+   "title": "ДЗ №8. Векторы",
+   "students": [
+    "nikitanew"
+   ],
+   "kind": "homework",
+   "task_numbers": [
+    2,
+    5
+   ],
+   "deadline": "2027-01-09T23:59:00",
+   "intro": "Векторы: длина, сумма и разность, правило треугольника. Плюс три задачи на вероятность.",
+   "problems": [
+    {
+     "id": "nikdz8-01",
+     "task_number": 2,
+     "section": "Координаты и длина",
+     "statement": "<b>1.</b> Найдите длину вектора $\\vec a(6;8)$.",
+     "answer_hash": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+     "section_note": "<p><b>Векторы, задание 2</b></p><p>Теория и картинки в <a href=\"https://darlenelandau.github.io/math-lessons/vector-lab.html\" target=\"_blank\">векторной лаборатории</a>, часть 1 «Введение».</p><p>Координаты вектора $\\overrightarrow{AB}$: конец минус начало. Длина: $\\sqrt{x^2+y^2}$.</p>"
+    },
+    {
+     "id": "nikdz8-02",
+     "task_number": 2,
+     "section": "Координаты и длина",
+     "statement": "<b>2.</b> По рисунку найдите квадрат длины вектора $\\overrightarrow{AB}$.",
+     "answer_hash": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103",
+     "image": "nikdz8_02.png"
+    },
+    {
+     "id": "nikdz8-03",
+     "task_number": 2,
+     "section": "Координаты и длина",
+     "statement": "<b>3.</b> Вектор $\\overrightarrow{AB}$ с началом в точке $A(2;4)$ имеет координаты $(6;2)$. Найдите абсциссу точки $B$.",
+     "answer_hash": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+    },
+    {
+     "id": "nikdz8-04",
+     "task_number": 2,
+     "section": "Координаты и длина",
+     "statement": "<b>4.</b> Вектор $\\overrightarrow{AB}$ с концом в точке $B(5;3)$ имеет координаты $(3;1)$. Найдите абсциссу точки $A$.",
+     "answer_hash": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+    },
+    {
+     "id": "nikdz8-05",
+     "task_number": 2,
+     "section": "Координаты и длина",
+     "statement": "<b>5.</b> Вектор $\\overrightarrow{AB}$ с концом в точке $B(5;4)$ имеет координаты $(3;1)$. Найдите сумму координат точки $A$.",
+     "answer_hash": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+    },
+    {
+     "id": "nikdz8-06",
+     "task_number": 2,
+     "section": "Координаты и длина",
+     "statement": "<b>6.</b> Найдите длину диагонали прямоугольника, вершины которого имеют координаты $(2;1)$, $(2;4)$, $(6;1)$, $(6;4)$.",
+     "answer_hash": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+    },
+    {
+     "id": "nikdz8-07",
+     "task_number": 2,
+     "section": "Координаты и длина",
+     "statement": "<b>7.</b> Найдите длину вектора $3\\vec a$, если $\\vec a(-8;6)$.",
+     "answer_hash": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4"
+    },
+    {
+     "id": "nikdz8-08",
+     "task_number": 2,
+     "section": "Сумма и разность",
+     "statement": "<b>8.</b> На координатной плоскости изображены векторы $\\vec a$ и $\\vec b$. Найдите квадрат длины вектора $\\vec a-\\vec b$.",
+     "answer_hash": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103",
+     "image": "nikdz8_08.png",
+     "section_note": "<p><b>Сумма и разность</b></p><p>Сначала снимаем координаты каждого вектора с рисунка (вправо и вверх плюс, влево и вниз минус), потом складываем или вычитаем отдельно иксы и отдельно игреки, и только потом считаем длину.</p>"
+    },
+    {
+     "id": "nikdz8-09",
+     "task_number": 2,
+     "section": "Сумма и разность",
+     "statement": "<b>9.</b> На координатной плоскости изображены векторы $\\vec a$ и $\\vec b$. Найдите сумму координат вектора $\\vec a+\\vec b$.",
+     "answer_hash": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b",
+     "image": "nikdz8_09.png"
+    },
+    {
+     "id": "nikdz8-10",
+     "task_number": 2,
+     "section": "Сумма и разность",
+     "statement": "<b>10.</b> Даны векторы $\\vec a=(1;2)$, $\\vec b=(-3;6)$ и $\\vec c=(4;-2)$. Найдите длину вектора $\\vec a-\\vec b+\\vec c$.",
+     "answer_hash": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+    },
+    {
+     "id": "nikdz8-11",
+     "task_number": 2,
+     "section": "Сумма и разность",
+     "statement": "<b>11.</b> Даны векторы $\\vec a=(3;3)$, $\\vec b=(7;8)$ и $\\vec c=(13;29)$. Найдите сумму координат вектора $\\vec a+\\vec b-\\vec c$.",
+     "answer_hash": "e54dc15ccafa608142ffa6340b035c327f972e24882052cfc3345f240f4ee237"
+    },
+    {
+     "id": "nikdz8-12",
+     "task_number": 2,
+     "section": "Сумма и разность",
+     "statement": "<b>12.</b> На координатной плоскости изображены векторы $\\vec a$ и $\\vec b$. Найдите длину вектора $2\\vec a-\\vec b$.",
+     "answer_hash": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+     "image": "nikdz8_12.png"
+    },
+    {
+     "id": "nikdz8-13",
+     "task_number": 2,
+     "section": "Сумма и разность",
+     "statement": "<b>13.</b> На координатной плоскости изображены векторы $\\vec a$, $\\vec b$ и $\\vec c$. Найдите длину вектора $\\vec a+\\vec b+\\vec c$.",
+     "answer_hash": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8",
+     "image": "nikdz8_13.png"
+    },
+    {
+     "id": "nikdz8-14",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>14.</b> Две стороны прямоугольника $ABCD$ равны 6 и 8. Найдите длину вектора $\\overrightarrow{AC}$.",
+     "answer_hash": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+     "image": "nikdz8_14.png",
+     "section_note": "<p><b>Правило треугольника</b></p><p>Сумма: начало второго вектора прикладываем к концу первого, $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$. Если векторы выходят из одной точки, сумма идёт по диагонали параллелограмма: $\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}$.</p><p>Разность векторов из одной точки идёт от конца вычитаемого к концу уменьшаемого: $\\overrightarrow{AB}-\\overrightarrow{AD}=\\overrightarrow{DB}$.</p><p>Диагонали прямоугольника и ромба делятся точкой пересечения пополам, поэтому, например, $\\overrightarrow{AO}=\\overrightarrow{OC}$. Нашли, какой вектор получился, дальше его длина: сторона, диагональ или Пифагор.</p>"
+    },
+    {
+     "id": "nikdz8-15",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>15.</b> Две стороны прямоугольника $ABCD$ равны 6 и 8. Найдите длину суммы векторов $\\overrightarrow{AB}$ и $\\overrightarrow{AD}$.",
+     "answer_hash": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+     "image": "nikdz8_15.png"
+    },
+    {
+     "id": "nikdz8-16",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>16.</b> Две стороны прямоугольника $ABCD$ равны 6 и 8. Найдите длину разности векторов $\\overrightarrow{AB}$ и $\\overrightarrow{AD}$.",
+     "answer_hash": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+     "image": "nikdz8_16.png"
+    },
+    {
+     "id": "nikdz8-17",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>17.</b> Две стороны изображённого на рисунке прямоугольника $ABCD$ равны 6 и 8. Диагонали пересекаются в точке $O$. Найдите длину суммы векторов $\\overrightarrow{AO}$ и $\\overrightarrow{DO}$.",
+     "answer_hash": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "image": "nikdz8_17.png"
+    },
+    {
+     "id": "nikdz8-18",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>18.</b> Две стороны изображённого на рисунке прямоугольника $ABCD$ равны 6 и 8. Диагонали пересекаются в точке $O$. Найдите длину разности векторов $\\overrightarrow{AO}$ и $\\overrightarrow{DO}$.",
+     "answer_hash": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+     "image": "nikdz8_18.png"
+    },
+    {
+     "id": "nikdz8-19",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>19.</b> Диагонали ромба $ABCD$ равны 12 и 16. Найдите длину вектора $\\overrightarrow{AD}$.",
+     "answer_hash": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+     "image": "nikdz8_19.png"
+    },
+    {
+     "id": "nikdz8-20",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>20.</b> Диагонали ромба $ABCD$ равны 12 и 16. Найдите длину вектора $\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+     "answer_hash": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9",
+     "image": "nikdz8_20.png"
+    },
+    {
+     "id": "nikdz8-21",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>21.</b> Диагонали ромба $ABCD$ равны 12 и 16. Найдите длину вектора $\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+     "answer_hash": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+     "image": "nikdz8_21.png"
+    },
+    {
+     "id": "nikdz8-22",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>22.</b> Диагонали ромба $ABCD$ равны 12 и 16. Найдите длину вектора $\\overrightarrow{AB}-\\overrightarrow{AC}$.",
+     "answer_hash": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+     "image": "nikdz8_22.png"
+    },
+    {
+     "id": "nikdz8-23",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>23.</b> Диагонали ромба $ABCD$ пересекаются в точке $O$ и равны 12 и 16. Найдите длину вектора $\\overrightarrow{AO}+\\overrightarrow{BO}$.",
+     "answer_hash": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+     "image": "nikdz8_23.png"
+    },
+    {
+     "id": "nikdz8-24",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>24.</b> Диагонали ромба $ABCD$ пересекаются в точке $O$ и равны 12 и 16. Найдите длину вектора $\\overrightarrow{AO}-\\overrightarrow{BO}$.",
+     "answer_hash": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+     "image": "nikdz8_24.png"
+    },
+    {
+     "id": "nikdz8-25",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>25.</b> Стороны правильного треугольника $ABC$ равны $2\\sqrt3$. Найдите длину вектора $\\overrightarrow{AB}+\\overrightarrow{AC}$.",
+     "answer_hash": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+     "image": "nikdz8_25.png"
+    },
+    {
+     "id": "nikdz8-26",
+     "task_number": 2,
+     "section": "Правило треугольника",
+     "statement": "<b>26.</b> Стороны правильного треугольника $ABC$ равны 3. Найдите длину вектора $\\overrightarrow{AB}-\\overrightarrow{AC}$.",
+     "answer_hash": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+     "image": "nikdz8_26.png"
+    },
+    {
+     "id": "nikdz8-27",
+     "task_number": 5,
+     "section": "Вероятность",
+     "statement": "<b>27.</b> В торговом центре два одинаковых автомата продают кофе. Вероятность того, что к концу дня в автомате закончится кофе, равна 0,25. Вероятность того, что кофе закончится в обоих автоматах, равна 0,18. Найдите вероятность того, что к концу дня кофе останется в обоих автоматах.",
+     "answer_hash": "dfef75e45d0c9d092d626ebb63a6fbab6a034d94d12807a17ef19bd6374a5f1c",
+     "section_note": "<p><b>Вероятность</b></p><p>Три задачи на пересечения, как с кругами Эйлера. В методичке Профиматики по заданию 5 это тренировочная работа 4, задачи 4, 1 и 2. К каждой там есть подсказка, раздел «Подсказки» в конце методички.</p>"
+    },
+    {
+     "id": "nikdz8-28",
+     "task_number": 5,
+     "section": "Вероятность",
+     "statement": "<b>28.</b> В небольшом магазине работают два продавца, Василий и Сергей. Каждый из них может быть занят с клиентом с вероятностью 0,4. При этом они могут быть заняты одновременно с вероятностью 0,3. Найдите вероятность того, что Василий занят, а Сергей свободен.",
+     "answer_hash": "14be4b45f18e0d8c67b4f719b5144eee88497e413709d11d85b096d8e2346310"
+    },
+    {
+     "id": "nikdz8-29",
+     "task_number": 5,
+     "section": "Вероятность",
+     "statement": "<b>29.</b> В парикмахерской работают два мастера. Вероятность того, что каждый отдельный мастер в данный момент занят, равна 0,6. Вероятность того, что оба мастера заняты, равна 0,28. Найдите вероятность того, что ровно один мастер свободен.",
+     "answer_hash": "04bd088be6c6f4228903a04eab7817db13463da0b94cbbad21063f4216a49380"
+    }
+   ]
   }
  ]
 }
